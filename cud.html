@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<script>
+/* Download standard del browser, usato quando la pagina non gira dentro claude.ai */
+if(!window.claude){window.claude={use:async function(n){if(n!=="downloads")return null;return{save:async function(o){var d=o.data,b=(d instanceof Blob)?d:new Blob([d]);var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}}}}
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CUD – AD/ACTION SportEmozioni</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f7fb;--surface:#fff;--text:#14232f;--muted:#566774;--brand:#0b4f7a;--accent:#f28c28;--line:#dce6ee;--deep:#0a3454;--ok:#1f8a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c141b;--surface:#15202a;--text:#e8eef3;--muted:#9fb0bd;--brand:#6bbcec;--accent:#ffa84d;--line:#25333e;--deep:#07243b;--ok:#4cc582}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c141b;--surface:#15202a;--text:#e8eef3;--muted:#9fb0bd;--brand:#6bbcec;--accent:#ffa84d;--line:#25333e;--deep:#07243b;--ok:#4cc582}
+*{box-sizing:border-box}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins","Segoe UI",system-ui,sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deep)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:.4px}.logo span{color:#ffa84d}
+.back{color:#e8f1f7;text-decoration:none;font-size:.9rem;font-weight:500;border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px}.back:hover{color:#ffa84d;border-color:#ffa84d}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:50px 20px 120px;background:linear-gradient(180deg,#0a3454 0%,#0c6a8c 55%,#f6a45a 100%)}
+.hero h1{position:relative;z-index:2;margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.9rem);font-weight:800;line-height:1.1;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero p{position:relative;z-index:2;margin:0 auto;max-width:640px}
+.hero .em{position:relative;z-index:2;font-size:2.6rem;display:block;margin-bottom:6px}
+.scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;display:block;z-index:1}
+main{max-width:1100px;margin:-60px auto 0;padding:0 20px 50px;position:relative;z-index:3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.st{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.st i,.cb h2 i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#1b1206;font-weight:800;font-size:.9rem}
+.st.ok i,.cb.ok h2 i{background:var(--ok);color:#fff}.st.ok i::before{content:"\2713"}.st.ok i{font-size:0}.st.ok i::before{font-size:.95rem}
+.st:hover{border-color:var(--accent)}
+.cb{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.cb h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:1.25rem;font-weight:800;color:var(--brand)}
+.sub{margin:0 0 16px;color:var(--muted);font-size:.92rem}.hint{color:var(--muted);font-size:.86rem;margin:6px 0}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px dashed var(--accent);border-radius:18px;padding:22px;cursor:pointer;background:linear-gradient(135deg,rgba(242,140,40,.08),rgba(11,79,122,.06));transition:transform .15s}
+.drop:hover{transform:translateY(-2px)}.drop:focus-within{outline:3px solid #ffa84d;outline-offset:3px}.drop .di{font-size:2rem}.drop b{color:var(--brand)}.drop small{color:var(--muted)}
+.fb{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#1b1206;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;border:0;font-family:inherit;box-shadow:0 6px 14px rgba(0,0,0,.14);transition:transform .15s}.fb:hover{transform:translateY(-2px)}
+.fb.s{background:transparent;color:var(--brand);border:1px solid var(--line);box-shadow:none}.fb:focus-visible{outline:3px solid #ffa84d;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem}.chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;margin-left:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row input[type=search],.row select,.t select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:.88rem;max-width:200px}
+.ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}.ml label{font-size:.88rem;cursor:pointer}
+.tw{overflow-x:auto;margin-top:8px}table.t{border-collapse:collapse;width:100%;font-size:.85rem}.t th,.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.t th{color:var(--muted);font-weight:600;white-space:nowrap;background:var(--bg)}.t td.n,.t th.n{text-align:right;white-space:nowrap}.t tfoot td{font-weight:800;color:var(--brand)}.tot{font-weight:800;color:var(--brand)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 14px}.kpi{border-radius:18px;padding:16px 18px;color:#fff}.kpi b{display:block;font-size:1.6rem;font-weight:800;line-height:1.2}.kpi span{font-size:.82rem;opacity:.92}
+.k1{background:linear-gradient(145deg,#0a6b7e,#2a8fc0)}.k2{background:linear-gradient(145deg,#4b3380,#7a58b8)}.k3{background:linear-gradient(145deg,#b55a0c,#d97a1c)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer{background:var(--deep);color:#fff;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.88rem}footer b{display:block;margin-bottom:4px;font-size:1rem}
+#s4 .t{font-size:.8rem}#s4 .t th,#s4 .t td{padding:7px 8px}#s4 .t th{white-space:normal}#s4 .t td{overflow-wrap:anywhere}#s4 .t th:last-child,#s4 .t td:last-child{position:sticky;right:0;background:var(--surface);box-shadow:-6px 0 8px -6px rgba(0,0,0,.2);text-align:right;white-space:nowrap;min-width:112px}#s4 .t th:last-child{background:var(--bg)}.kpi b{font-size:clamp(1.15rem,4.2vw,1.6rem);overflow-wrap:anywhere}main,.cb{min-width:0}.tw{max-width:100%}
+@media(max-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drop,.fb{transition:none}}
+</style></head><body>
+<header><div class="logo">AD/ACTION <span>SportEmozioni</span></div><a class="back" href="./" target="_blank" rel="noopener">← Cruscotto</a></header>
+<section class="hero"><span class="em" aria-hidden="true">🧾</span><h1>CUD – Compensi ai soci</h1><p>Importa soci e uscite del conto: compensi e pagamenti alle persone pronti da inviare a chi prepara il CUD.</p>
+<svg class="scene" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L120 70L210 110L340 30L470 100L560 70L700 130L840 50L980 110L1100 60L1240 120L1340 80L1440 110V200H0Z" fill="#2a7da3" opacity=".55"/><path d="M0 150L150 95L260 140L400 80L540 150L690 100L830 160L980 95L1130 150L1280 100L1440 150V200H0Z" fill="#0e5478"/><path d="M0 185Q180 168 360 185T720 185T1080 185T1440 185V200H0Z" fill="var(--bg)"/></svg></section>
+<main>
+<nav class="steps" aria-label="Fasi"><a class="st" id="st0" href="#s1"><i>1</i>Soci</a><a class="st" id="st1" href="#s2"><i>2</i>Selezione</a><a class="st" id="st2" href="#s3"><i>3</i>Uscite</a><a class="st" id="st3" href="#s4"><i>4</i>Risultato</a></nav>
+<section class="cb" id="s1"><h2><i>1</i>Excel soci</h2><p class="sub">Carica l’elenco soci (.xls, .xlsx o .csv): anche più file.</p>
+<label class="drop"><input type="file" id="fS" accept=".xls,.xlsx,.csv" multiple hidden><span class="di">📥</span><b>Importa Excel soci</b><small>clicca per scegliere i file</small></label><div class="chips" id="cS"></div></section>
+<section class="cb" id="s2"><h2><i>2</i>Soci interessati</h2><p class="sub">Spunta chi deve comparire nel CUD. Le persone con compensi vengono selezionate in automatico quando importi le uscite.</p>
+<div class="row"><input type="search" id="q" placeholder="Cerca socio…" aria-label="Cerca socio"><button class="fb s" id="all">Seleziona tutto</button><button class="fb s" id="none">Deseleziona tutti</button><span class="hint" id="nsel"></span></div><div class="ml" id="ml"><span class="hint">Nessun socio importato.</span></div></section>
+<section class="cb" id="s3"><h2><i>3</i>Uscite del conto</h2><p class="sub">Carica l’Excel o il CSV dei movimenti: ogni uscita viene classificata in automatico (compenso, rimborso, altro a persona, fattura/P.IVA, azienda o ente, banca).</p>
+<label class="drop"><input type="file" id="fB" accept=".xls,.xlsx,.csv" multiple hidden><span class="di">🏦</span><b>Importa uscite / bonifici</b><small>clicca per scegliere i file</small></label><div class="chips" id="cB"></div>
+<div class="row"><input type="search" id="q3" placeholder="Cerca per nome o causale…" aria-label="Cerca nelle uscite"><label>Anno <select id="yr"><option value="all">Tutti</option></select></label><label><input type="checkbox" id="only" checked> solo uscite verso persone selezionate</label><button class="fb s" id="ma">Includi tutte le righe</button><button class="fb s" id="mn">Escludi tutte le righe</button></div>
+<p class="hint">Per correggere cambia categoria o socio; nel totale entrano solo le righe spuntate (di default i compensi).</p><div class="chips" id="cs"></div>
+<div class="tw"><table class="t"><thead><tr><th>Incl.</th><th>Data</th><th class="n">Importo</th><th>Beneficiario / causale</th><th>Categoria</th><th>Socio</th></tr></thead><tbody id="mv"><tr><td colspan="6" class="hint">Nessun bonifico importato.</td></tr></tbody></table></div></section>
+<section class="cb" id="s4"><h2><i>4</i>Risultato per il CUD</h2><p class="sub">Dati completi dei soci e somma dei compensi ricevuti, da scaricare e inviare.</p>
+<div class="kpis"><div class="kpi k1"><b id="k1">0</b><span>persone nel file</span></div><div class="kpi k2"><b id="k2">0</b><span>bonifici inclusi</span></div><div class="kpi k3"><b id="k3">0,00 €</b><span>totale compensi</span></div></div>
+<div class="dl"><button class="fb" id="dx">📊 Scarica Excel</button><button class="fb" id="dw">📄 Scarica Word</button><button class="fb" id="dp">📕 Scarica PDF</button><button class="fb s" id="cp">Copia tabella</button></div><span class="hint" id="cpm"></span><div class="row"><input type="search" id="q4" placeholder="Cerca per nome…" aria-label="Cerca per nome nel risultato"><button class="fb s" id="xs">Seleziona tutto</button><button class="fb s" id="xn">Deseleziona tutto</button><span class="hint">Spunta le persone da inserire nel file. I pulsanti agiscono sui nomi trovati; i totali e i download contano tutte le persone spuntate.</span></div><p class="hint" id="wn"></p>
+<div class="tw"><table class="t"><thead><tr><th>Includi</th><th>Nominativo</th><th>Codice fiscale</th><th>Nato il</th><th>Luogo di nascita</th><th>Residenza</th><th>N° tessera</th><th class="n">N. bonifici</th><th class="n">Compensi ricevuti</th></tr></thead><tbody id="res"></tbody><tfoot id="rf"></tfoot></table></div></section>
+</main>
+<footer><b>AD/ACTION SPORTEMOZIONI</b>Via per Zambana Vecchia, 3<br>38097 TERRE D’ADIGE (TN)</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+
+(function(){
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const eur=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const S={soci:[],movs:[],files:[],q:'',only:true,yr:null};let fid=0;
+function fd(v){if(v instanceof Date)return String(v.getDate()).padStart(2,'0')+'/'+String(v.getMonth()+1).padStart(2,'0')+'/'+v.getFullYear();return String(v==null?'':v).trim().replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/,'')}
+function num(v){if(typeof v==='number')return v;let s=String(v||'').replace(/[^\d,.\-]/g,'');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0}
+async function rows(f){const buf=await f.arrayBuffer(),u=new Uint8Array(buf),h=new TextDecoder().decode(u.slice(0,64)).trim();
+if(/\.(csv|txt)$/i.test(f.name)||h[0]==='<'){const t=new TextDecoder('utf-8').decode(u);if(h[0]!=='<')return t.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(';'));const w=XLSX.read(t,{type:'string'});return XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,defval:''})}
+const w=XLSX.read(buf,{type:'array',cellDates:true});return XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,defval:'',raw:true})}
+function cols(r,keys){const i=r.findIndex(x=>keys.every(k=>x.some(c=>norm(c)===k)));if(i<0)return null;const m={};r[i].forEach((c,j)=>m[norm(c)]=j);return{i,m}}
+const CATS=['Compenso','Rimborso spese','Altro a persona','Fattura / P.IVA','Azienda / ente','Banca / imposte','Da verificare'],PERS=CATS.slice(0,4);
+const ALIAS=[{n:'Aldrighetti Marianna',p:['marianna ad ac','marianna a cobelli']}];
+const cl=b=>{let n=String(b||'').split(' - ')[0];const i=n.search(/p. ?iva/i);if(i>0)n=n.slice(0,i);return n.replace(/ +it$/i,'').replace(/ +/g,' ').trim().toLowerCase().replace(/(^| )[a-zà-ÿ]/g,m=>m.toUpperCase())};
+function cls(v){if(!v.ben)return'Banca / imposte';const c=v.ben.toLowerCase().replace(/[^a-z0-9 ]/g,''),w=c.split(/ +/);
+if(['srl','srls','snc','sas','spa','asd','aps','coop','aics','club','team','hotel','studio','cars','pwca','fivl','aerat','ev'].some(t=>w.includes(t))||w.some(t=>/^(societ|associazion|federazion|comitato|eagle|flyhub|infinityfly|sportlifee|remoove|tindiani|nexi)/.test(t))||['verband','racing','un sogno','volo libero','aero club','polo d'].some(t=>c.includes(t)))return'Azienda / ente';
+const q=(v.cau+' '+v.ben).toLowerCase().replace(/[^a-z0-9 ]/g,' ');if(q.split(/ +/).some(t=>t.startsWith('fatt')||t==='fat'||t==='iva'||t==='piva'))return'Fattura / P.IVA';
+if(/rimbors/.test(q))return'Rimborso spese';if(/compens|mensilit|retribuz|stipend|istruttore|formativ/.test(q))return'Compenso';
+const n=cl(v.ben),k=n.split(' ');return/^[A-Za-zÀ-ÿ' ]+$/.test(n)&&k.length>1&&k.length<5?'Altro a persona':'Da verificare'}
+function assign(){const old=new Map(S.soci.filter(s=>s.ext).map(s=>[s.id,s.sel]));S.soci=S.soci.filter(s=>!s.ext);const toks=S.soci.map(s=>({s,t:norm(s.nom).split(' ')}));
+const ext=v=>{let s=S.soci.find(x=>x.id===v.xid);if(!s){s={id:v.xid,nom:v.en,cf:'',nato:'',luogo:'',res:'',tess:'',sel:old.has(v.xid)?old.get(v.xid):true,ext:true,f:0};S.soci.push(s)}return s};
+S.movs.forEach(v=>{if(!v.cm)v.cat=cls(v);v.al=(ALIAS.find(a=>a.p.some(p=>norm(v.ben).includes(p)))||{}).n;v.en=cl(v.al||v.ben);v.xid='ext:'+norm(v.en).split(' ').sort().join('-');if(v.man){if(v.m&&v.m===v.xid)ext(v);return}
+if(!PERS.includes(v.cat)){v.m=null;v.inc=false;return}const w=new Set(norm(v.al||v.ben).split(' ')),f=toks.find(x=>x.t.length&&x.t.every(t=>w.has(t)));if(f&&!f.s.au){f.s.au=1;f.s.sel=true}v.m=f?f.s.id:ext(v).id;v.inc=v.cat==='Compenso'})}
+async function impS(files){for(const f of files){try{const r=await rows(f),c=cols(r,['nominativo']);if(!c){alert('File soci non riconosciuto: manca la colonna NOMINATIVO ('+f.name+')');continue}const id=++fid;let n=0;const g=k=>x=>String(x[c.m[k]]==null?'':x[c.m[k]]).trim();
+r.slice(c.i+1).forEach(x=>{const nom=g('nominativo')(x);if(!nom)return;const cf=g('codice fiscale')(x),key=cf||nom;if(S.soci.some(s=>s.id===key))return;S.soci.push({id:key,nom,cf,nato:fd(x[c.m['nato il']]),luogo:g('luogo di nascita')(x),res:g('residenza domicilio')(x),tess:g('n tessera')(x),sel:false,f:id});n++});S.files.push({id,k:'S',name:f.name,n})}catch(e){alert('Errore lettura '+f.name)}}assign();draw()}
+async function impB(files){for(const f of files){try{const r=await rows(f),c=cols(r,['data','descrizione operazione']);if(!c){alert('File bonifici non riconosciuto ('+f.name+')');continue}const id=++fid;let n=0;
+r.slice(c.i+1).forEach(x=>{const amt=num(x[c.m['dare']]),d=fd(x[c.m['data']]);if(!(amt>0)||!/^\d{2}\/\d{2}\/\d{4}$/.test(d))return;const desc=String(x[c.m['descrizione operazione']]||''),key=d+'|'+amt+'|'+desc;if(S.movs.some(v=>v.key===key))return;
+const b=/A fav:\s*(.*?)\s+ID\.MSG/i.exec(desc),q=/RICON\.1\.:\s*(.*?)(?:\s+RICON\.2\.:.*)?$/i.exec(desc);S.movs.push({key,d,y:d.slice(6),amt,desc,ben:b?b[1]:'',cau:q?q[1]:'',m:null,inc:false,man:false,f:id});n++});S.files.push({id,k:'B',name:f.name,n})}catch(e){alert('Errore lettura '+f.name)}}
+if(!S.yr){const ys=S.movs.map(v=>v.y).sort();S.yr=ys.length?ys[ys.length-1]:null}assign();draw()}
+function rem(id){S.files=S.files.filter(f=>f.id!==id);S.soci=S.soci.filter(s=>s.f!==id);S.movs=S.movs.filter(v=>v.f!==id);S.movs.forEach(v=>{if(v.m&&!S.soci.some(s=>s.id===v.m)){v.m=null;v.inc=false;v.man=false}});assign();draw()}
+function tot(s){const l=S.movs.filter(v=>v.inc&&v.m===s.id&&(!S.yr||S.yr==='all'||v.y===S.yr));return{n:l.length,t:l.reduce((a,v)=>a+v.amt,0)}}
+function draw(){const sel=S.soci.filter(s=>s.sel);
+for(const k of['S','B'])$('c'+k).innerHTML=S.files.filter(f=>f.k===k).map(f=>'<span class="chip">'+esc(f.name)+' · '+f.n+(k==='S'?' soci':' bonifici')+' <button data-r="'+f.id+'" aria-label="Rimuovi file">×</button></span>').join('');
+const q=norm(S.q);$('ml').innerHTML=S.soci.length?S.soci.filter(s=>!q||norm(s.nom).includes(q)).map(s=>'<label><input type="checkbox" data-s="'+esc(s.id)+'"'+(s.sel?' checked':'')+'> '+esc(s.nom)+(s.ext?' <small class="hint">non nei soci</small>':'')+'</label>').join(''):'<span class="hint">Nessun socio importato.</span>';
+$('nsel').textContent=sel.length+' selezionati su '+S.soci.length;
+const yrs=[...new Set(S.movs.map(v=>v.y))].sort();$('yr').innerHTML='<option value="all">Tutti</option>'+yrs.map(y=>'<option'+(y===S.yr?' selected':'')+'>'+y+'</option>').join('');if(S.yr==='all')$('yr').value='all';
+const ids=new Set(sel.map(s=>s.id)),yo=v=>!S.yr||S.yr==='all'||v.y===S.yr;
+const sm={};S.movs.filter(yo).forEach(v=>{const a=sm[v.cat]||(sm[v.cat]={n:0,t:0});a.n++;a.t+=v.amt});$('cs').innerHTML=CATS.filter(c=>sm[c]).map(c=>'<span class="chip"><b>'+c+'</b> · '+sm[c].n+' · '+eur(sm[c].t)+'</span>').join('');
+const L=S.movs.map((v,i)=>[v,i]).filter(([v])=>yo(v)&&(!S.q3||norm(v.ben+' '+v.cau+' '+((S.soci.find(s=>s.id===v.m)||{}).nom||'')).includes(norm(S.q3)))&&(!S.only||(v.m&&ids.has(v.m))));
+$('mv').innerHTML=L.length?L.map(([v,i])=>'<tr><td><input type="checkbox" data-i="'+i+'"'+(v.inc?' checked':'')+' aria-label="Includi"></td><td>'+v.d+'</td><td class="n">'+eur(v.amt)+'</td><td title="'+esc(v.desc)+'">'+esc(v.ben)+(v.cau?' — '+esc(v.cau.slice(0,110)):'')+'</td><td><select data-c="'+i+'">'+CATS.map(c=>'<option'+(c===v.cat?' selected':'')+'>'+c+'</option>').join('')+'</select></td><td><select data-m="'+i+'"><option value="">—</option>'+S.soci.filter(s=>s.sel||s.id===v.m).map(s=>'<option value="'+esc(s.id)+'"'+(s.id===v.m?' selected':'')+'>'+esc(s.nom)+'</option>').join('')+'</select></td></tr>').join(''):'<tr><td colspan="6" class="hint">'+(S.movs.length?'Nessun bonifico da mostrare: seleziona dei soci o togli il filtro.':'Nessun bonifico importato.')+'</td></tr>';
+let gt=0,gn=0,nx=0;$('res').innerHTML=sel.length?sel.map(s=>{const r=tot(s),on=s.ex!==false;if(on){gt+=r.t;gn+=r.n;nx++}const hid=S.q4&&!norm(s.nom).includes(norm(S.q4));return hid?'':'<tr'+(on?'':' style="opacity:.45"')+'><td><input type="checkbox" data-x="'+esc(s.id)+'"'+(on?' checked':'')+' aria-label="Includi nel file"></td><td>'+esc(s.nom)+'</td><td>'+esc(s.cf)+'</td><td>'+esc(s.nato)+'</td><td>'+esc(s.luogo)+'</td><td>'+esc(s.res)+'</td><td>'+esc(s.tess)+'</td><td class="n">'+r.n+'</td><td class="n tot">'+eur(r.t)+'</td></tr>'}).join(''):'<tr><td colspan="9" class="hint">Seleziona almeno un socio.</td></tr>';
+const nf=sel.filter(s=>s.ext&&tot(s).n>0);$('wn').textContent=nf.length?'Attenzione: '+nf.length+' persone non sono nell’elenco soci (mancano codice fiscale e residenza): '+nf.map(s=>s.nom).join(', ')+'.':'';
+$('k1').textContent=nx;$('k2').textContent=gn;$('k3').textContent=eur(gt);[S.soci.length,sel.length,S.movs.length,gn].forEach((x,i)=>$('st'+i).classList.toggle('ok',x>0));
+$('rf').innerHTML=nx>1?'<tr><td colspan="7">Totale</td><td class="n">'+gn+'</td><td class="n">'+eur(gt)+'</td></tr>':''}
+$('fS').onchange=e=>{impS([...e.target.files]);e.target.value=''};$('fB').onchange=e=>{impB([...e.target.files]);e.target.value=''};
+$('q').oninput=e=>{S.q=e.target.value;draw()};$('only').onchange=e=>{S.only=e.target.checked;draw()};$('yr').onchange=e=>{S.yr=e.target.value;draw()};
+$('all').onclick=()=>{const q=norm(S.q);S.soci.forEach(s=>{if(!q||norm(s.nom).includes(q))s.sel=true});draw()};$('none').onclick=()=>{S.soci.forEach(s=>s.sel=false);draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)rem(+b.dataset.r)});
+$('ml').onchange=e=>{const s=S.soci.find(x=>x.id===e.target.dataset.s);if(s){s.sel=e.target.checked;draw()}};
+$('mv').onchange=e=>{const t=e.target;if(t.dataset.c!=null){const v=S.movs[+t.dataset.c];v.cat=t.value;v.cm=true;v.man=false;assign();draw();return}if(t.dataset.i!=null){const v=S.movs[+t.dataset.i];v.inc=t.checked;v.man=true;if(v.inc&&!v.m){const ss=S.soci.filter(s=>s.sel);if(ss.length===1)v.m=ss[0].id;else v.inc=false}}else if(t.dataset.m!=null){const v=S.movs[+t.dataset.m];v.m=t.value||null;v.inc=!!v.m;v.man=true}draw()};
+$('cp').onclick=async()=>{const sel=S.soci.filter(s=>s.sel&&s.ex!==false);if(!sel.length){$('cpm').textContent='Nessun socio selezionato.';return}const tsv=['Nominativo','Codice fiscale','Nato il','Luogo di nascita','Residenza','N° tessera','N. bonifici','Compensi'].join('\t')+'\n'+sel.map(s=>{const r=tot(s);return[s.nom,s.cf,s.nato,s.luogo,s.res,s.tess,r.n,r.t.toFixed(2).replace('.',',')].join('\t')}).join('\n');
+try{await navigator.clipboard.writeText(tsv);$('cpm').textContent='Copiato: incolla in Excel.'}catch(e){const a=document.createElement('textarea');a.value=tsv;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('cpm').textContent='Copiato: incolla in Excel.'}catch(x){$('cpm').textContent='Copia non riuscita.'}a.remove()}};
+let DL=null;try{if(window.claude)window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
+const fm=n=>n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2}),dk=d=>d.split('/').reverse().join('');
+function exp(){const sel=S.soci.filter(s=>s.sel&&s.ex!==false),yo=v=>!S.yr||S.yr==='all'||v.y===S.yr,R=sel.map(s=>Object.assign({s},tot(s))),D=[];
+sel.forEach(s=>S.movs.filter(v=>v.inc&&v.m===s.id&&yo(v)).sort((a,b)=>dk(a.d).localeCompare(dk(b.d))).forEach(v=>D.push([s.nom,v.d,v.amt,v.cat,v.ben+(v.cau?' — '+v.cau:'')])));
+return{sel,R,D,T:R.reduce((a,r)=>a+r.t,0),N:R.reduce((a,r)=>a+r.n,0),title:'CUD – Compensi ai soci'+(S.yr&&S.yr!=='all'?' – anno '+S.yr:''),H:['Nominativo','Codice fiscale','Nato il','Luogo di nascita','Residenza','N° tessera','N. bonifici','Compensi ricevuti'],HD:['Socio','Data','Importo','Categoria','Beneficiario / causale']}}
+const row=r=>[r.s.nom,r.s.cf,r.s.nato,r.s.luogo,r.s.res,r.s.tess];
+function mkX(e){const wb=XLSX.utils.book_new(),a=[e.H.slice(0,7).concat('Compensi ricevuti (EUR)')].concat(e.R.map(r=>row(r).concat(r.n,r.t)));if(e.sel.length>1)a.push(['Totale','','','','','',e.N,e.T]);
+const w=XLSX.utils.aoa_to_sheet(a);w['!cols']=[26,20,12,22,40,12,12,20].map(x=>({wch:x}));for(let i=2;i<=a.length;i++)if(w['H'+i])w['H'+i].z='#,##0.00';XLSX.utils.book_append_sheet(wb,w,'Compensi');
+const d=XLSX.utils.aoa_to_sheet([e.HD].concat(e.D));d['!cols']=[26,12,14,18,90].map(x=>({wch:x}));for(let i=2;i<=e.D.length+1;i++)if(d['C'+i])d['C'+i].z='#,##0.00';XLSX.utils.book_append_sheet(wb,d,'Dettaglio bonifici');return XLSX.write(wb,{type:'array',bookType:'xlsx'})}
+async function mkW(e){const wp=(t,z,b)=>'<w:p><w:r><w:rPr>'+(b?'<w:b/>':'')+'<w:sz w:val="'+z+'"/></w:rPr><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r></w:p>';
+const tb=(h,rs)=>{const r=(a,b)=>'<w:tr>'+a.map(t=>'<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>'+wp(t,16,b)+'</w:tc>').join('')+'</w:tr>';return'<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="4" w:color="999999"/>').join('')+'</w:tblBorders></w:tblPr>'+r(h,1)+rs.map(a=>r(a,0)).join('')+'</w:tbl>'};
+const m=e.R.map(r=>row(r).concat(String(r.n),eur(r.t)));if(e.sel.length>1)m.push(['Totale','','','','','',String(e.N),eur(e.T)]);
+let b=wp(e.title,32,1)+wp('AD/ACTION SportEmozioni – generato il '+new Date().toLocaleDateString('it-IT'),18,0)+tb(e.H,m);if(e.D.length)b+=wp('',16)+wp('Dettaglio bonifici',24,1)+tb(e.HD,e.D.map(x=>[x[0],x[1],eur(x[2]),x[3],x[4]]));b+=wp('',8);
+const z=new JSZip();z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+z.file('word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b+'<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>');return z.generateAsync({type:'blob'})}
+function mkP(e){const d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});d.setFontSize(14);d.text(e.title,14,14);d.setFontSize(9);d.text('AD/ACTION SportEmozioni – generato il '+new Date().toLocaleDateString('it-IT'),14,19);
+const m=e.R.map(r=>row(r).concat(String(r.n),fm(r.t)+' EUR'));d.autoTable({startY:23,head:[e.H],body:m,foot:e.sel.length>1?[['Totale','','','','','',String(e.N),fm(e.T)+' EUR']]:undefined,styles:{fontSize:8},headStyles:{fillColor:[11,79,122]},footStyles:{fillColor:[230,238,244],textColor:[10,52,84]},columnStyles:{6:{halign:'right'},7:{halign:'right'}}});
+if(e.D.length){d.setFontSize(11);const y=d.lastAutoTable.finalY+10;d.text('Dettaglio bonifici',14,y);d.autoTable({startY:y+3,head:[e.HD],body:e.D.map(x=>[x[0],x[1],fm(x[2])+' EUR',x[3],x[4]]),styles:{fontSize:7.5},headStyles:{fillColor:[11,79,122]},columnStyles:{2:{halign:'right'}}})}return d.output('blob')}
+async function go(k){const m=$('cpm');if(!DL){m.textContent='Download non disponibile in questa visualizzazione: apri il cruscotto da claude.ai o usa «Copia tabella».';return}const e=exp();if(!e.sel.length){m.textContent='Nessun socio selezionato.';return}m.textContent='Preparo il file…';
+try{const n='CUD_compensi_'+(S.yr&&S.yr!=='all'?S.yr:'tutti');let data,fn;if(k==='x'){data=mkX(e);fn=n+'.xlsx'}else if(k==='w'){data=await mkW(e);fn=n+'.docx'}else{data=mkP(e);fn=n+'.pdf'}await DL.save({filename:fn,data});m.textContent='File salvato.'}catch(x){m.textContent=x&&x.code==='declined'?'Download annullato.':'Download non riuscito'+(x&&x.code?' ('+x.code+')':'')+'.'}}
+$('ma').onclick=()=>{document.querySelectorAll('#mv input[data-i]').forEach(c=>{const v=S.movs[+c.dataset.i];if(v.m){v.inc=true;v.man=true}});draw()};$('mn').onclick=()=>{document.querySelectorAll('#mv input[data-i]').forEach(c=>{const v=S.movs[+c.dataset.i];v.inc=false;v.man=true});draw()};
+$('res').onchange=e=>{const t=e.target;if(t.dataset.x!=null){const s=S.soci.find(x=>x.id===t.dataset.x);if(s){s.ex=t.checked;draw()}}};$('xs').onclick=()=>{S.soci.filter(s=>s.sel&&(!S.q4||norm(s.nom).includes(norm(S.q4)))).forEach(s=>s.ex=true);draw()};$('xn').onclick=()=>{S.soci.filter(s=>s.sel&&(!S.q4||norm(s.nom).includes(norm(S.q4)))).forEach(s=>s.ex=false);draw()};$('q3').oninput=e=>{S.q3=e.target.value;draw()};$('q4').oninput=e=>{S.q4=e.target.value;draw()};
+$('dx').onclick=()=>go('x');$('dw').onclick=()=>go('w');$('dp').onclick=()=>go('p');
+draw();
+})();
+
+</script></body></html>
