@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cruscotto – AD/ACTION SportEmozioni</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f7fb;--surface:#fff;--text:#14232f;--muted:#566774;--brand:#0b4f7a;--accent:#f28c28;--line:#dce6ee;--deep:#0a3454}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c141b;--surface:#15202a;--text:#e8eef3;--muted:#9fb0bd;--brand:#6bbcec;--accent:#ffa84d;--line:#25333e;--deep:#07243b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c141b;--surface:#15202a;--text:#e8eef3;--muted:#9fb0bd;--brand:#6bbcec;--accent:#ffa84d;--line:#25333e;--deep:#07243b}
+*{box-sizing:border-box}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins","Segoe UI",system-ui,sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deep)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:.4px}.logo span{color:#ffa84d}
+nav{display:flex;gap:20px}nav a{color:#e8f1f7;text-decoration:none;font-size:.9rem;font-weight:500}nav a:hover{color:#ffa84d}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:76px 20px 190px;background:linear-gradient(180deg,#0a3454 0%,#0c6a8c 48%,#f6a45a 100%)}
+.hero h1{position:relative;z-index:2;margin:0 0 12px;font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.1;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero p{position:relative;z-index:2;margin:0 auto;max-width:600px;font-size:1.05rem}
+.btn{position:relative;z-index:2;display:inline-block;margin-top:26px;background:var(--accent);color:#1b1206;padding:13px 30px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,.card:focus-visible,.tile:focus-visible,nav a:focus-visible{outline:3px solid #ffa84d;outline-offset:3px}
+.scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;display:block;z-index:1}
+.sun{position:absolute;right:12%;top:40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffc861 45%,rgba(255,168,77,0) 72%);z-index:0}
+.glider{position:absolute;z-index:2;width:130px;left:14%;top:150px;animation:fly 9s ease-in-out infinite alternate}
+.glider.g2{width:80px;left:auto;right:24%;top:230px;animation-duration:12s;opacity:.85}
+@keyframes fly{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(46px,-22px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.glider{animation:none}html{scroll-behavior:auto}}
+main{max-width:1100px;margin:0 auto;padding:30px 20px 50px}
+h2{font-size:1.5rem;font-weight:800;margin:34px 0 6px;color:var(--brand)}
+.sub{margin:0 0 20px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;border-radius:20px;padding:22px 18px 20px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 14px 28px rgba(0,0,0,.22)}
+.tile .e{position:absolute;top:10px;right:12px;font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.tile b{font-size:1.1rem;font-weight:800}.tile span{font-size:.82rem;opacity:.92}
+.t1{background:linear-gradient(145deg,#0a6b7e,#2a8fc0)}.t2{background:linear-gradient(145deg,#08406a,#0a7f9a)}
+.t3{background:linear-gradient(145deg,#1f6a40,#3f9a62)}.t4{background:linear-gradient(145deg,#b55a0c,#d97a1c)}
+.t5{background:linear-gradient(145deg,#7a3e1f,#b4673a)}.t6{background:linear-gradient(145deg,#4b3380,#7a58b8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.14);border-color:var(--accent)}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,#ffe2bd,#ffc27a)}
+.card h3{margin:4px 0 0;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.go{color:var(--brand);font-weight:600;font-size:.9rem}
+footer{background:var(--deep);color:#fff;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.88rem}
+footer b{display:block;margin-bottom:4px;font-size:1rem}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AD/ACTION <span>SportEmozioni</span></div>
+<nav><a href="#sport">Sport</a><a href="#app">Le app</a></nav>
+</header>
+<section class="hero">
+<div class="sun" aria-hidden="true"></div>
+<svg class="glider" viewBox="0 0 120 100" aria-hidden="true"><path d="M6 34Q60-14 114 34Q60 20 6 34Z" fill="#f28c28"/><path d="M34 14Q60 4 86 14L80 26Q60 20 40 26Z" fill="#fff" opacity=".85"/><path d="M20 34L60 82M46 26L60 82M74 26L60 82M100 34L60 82" stroke="#0a3454" stroke-width="1" fill="none"/><circle cx="60" cy="82" r="4.5" fill="#0a3454"/><path d="M60 86v10M60 90l-6 6M60 90l6 6" stroke="#0a3454" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+<svg class="glider g2" viewBox="0 0 120 100" aria-hidden="true"><path d="M6 34Q60-14 114 34Q60 20 6 34Z" fill="#fff"/><path d="M20 34L60 82M100 34L60 82" stroke="#0a3454" stroke-width="1.2" fill="none"/><circle cx="60" cy="82" r="4.5" fill="#0a3454"/></svg>
+<h1>Il tuo cruscotto di lavoro</h1>
+<p>Parapendio, subacquea, mountain bike, nordic walking, arrampicata: lo sport è emozione, le tue app sono qui a un tocco.</p>
+<a class="btn" href="#app">Vai alle app</a>
+<svg class="scene" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150L120 90L210 140L340 40L470 130L560 90L700 170L840 60L980 140L1100 80L1240 150L1340 100L1440 140V260H0Z" fill="#2a7da3" opacity=".55"/><path d="M0 190L150 120L260 180L400 100L540 190L690 130L830 200L980 120L1130 190L1280 130L1440 190V260H0Z" fill="#0e5478"/><path d="M0 230L180 190L330 225L520 185L720 230L920 195L1130 232L1300 200L1440 225V260H0Z" fill="#0a3454"/><path d="M0 250Q180 232 360 250T720 250T1080 250T1440 250V260H0Z" fill="var(--bg)"/></svg>
+</section>
+<main>
+<h2 id="sport">Le nostre emozioni</h2>
+<p class="sub">Ogni disciplina ha la sua avventura.</p>
+<div class="tiles">
+<div class="tile t1"><div class="e" aria-hidden="true">🪂</div><b>Parapendio</b><span>Volo libero sopra le valli</span></div>
+<div class="tile t2"><div class="e" aria-hidden="true">🤿</div><b>Subacquea</b><span>Un altro mondo sott’acqua</span></div>
+<div class="tile t3"><div class="e" aria-hidden="true">🚵</div><b>Mountain bike</b><span>Sentieri e adrenalina</span></div>
+<div class="tile t4"><div class="e" aria-hidden="true">🚶</div><b>Nordic walking</b><span>Benessere in cammino</span></div>
+<div class="tile t5"><div class="e" aria-hidden="true">🧗</div><b>Arrampicata</b><span>Pareti da scalare</span></div>
+<div class="tile t6"><div class="e" aria-hidden="true">✨</div><b>E molto altro</b><span>Sempre nuove avventure</span></div>
+</div>
+<h2 id="app">Le tue applicazioni</h2>
+<p class="sub">Apri, prova e torna qui.</p>
+<div class="grid">
+<a class="card" href="tesseramento/" target="_blank" rel="noopener"><div class="ico">🪪</div><h3>Tesseramento soci</h3><p>Modulo di tesseramento AD/ACTION SportEmozioni.</p><span class="go">Apri →</span></a>
+<a class="card" href="https://sportemozioni.github.io/modulo-incarico/" target="_blank" rel="noopener"><div class="ico">📝</div><h3>Lettera di Incarico 2027</h3><p>Modulo di incarico AD/ACTION per i lavoratori sportivi.</p><span class="go">Apri →</span></a>
+<a class="card" href="https://claude.ai/artifact/H27mcjZzedmCXnWTunY1Ca" target="_blank" rel="noopener"><div class="ico">⏰</div><h3>Promemoria Lettera di Incarico</h3><p>Promemoria per il rinnovo della Lettera di Incarico 2028.</p><span class="go">Apri →</span></a>
+<a class="card" href="estratti-conto/" target="_blank" rel="noopener"><div class="ico">🏦</div><h3>Estratto conto per nome</h3><p>Carica PDF o Excel della banca: nome, causale e importo raggruppati con il totale.</p><span class="go">Apri →</span></a>
+<a class="card" href="cud/" target="_blank" rel="noopener"><div class="ico">🧾</div><h3>CUD – Compensi ai soci</h3><p>Importa soci e uscite del conto: compensi e pagamenti alle persone pronti per chi prepara il CUD (Excel, Word, PDF).</p><span class="go">Apri →</span></a>
+</div>
+</main>
+<footer><b>AD/ACTION SPORTEMOZIONI</b>Via per Zambana Vecchia, 3<br>38097 TERRE D’ADIGE (TN)</footer>
+</body>
+</html>
