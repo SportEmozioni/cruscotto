@@ -44,6 +44,16 @@ h2{font-size:1.5rem;font-weight:800;margin:34px 0 6px;color:var(--brand)}
 .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,#ffe2bd,#ffc27a)}
 .card h3{margin:4px 0 0;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
 .go{color:var(--brand);font-weight:600;font-size:.9rem}
+:root{--chc:#c4007a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--chc:#ff6fc1}}:root[data-theme="dark"]{--chc:#ff6fc1}
+.chband{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;margin-top:48px;padding:20px 24px 26px;border-radius:22px;background:#15151a;color:#fff}
+.chband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#00aeef 0 33.3%,#ec008c 33.3% 66.6%,#ffd400 66.6%)}
+.chmark{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center}
+.chmark svg,.ico.chi svg{width:42px;height:42px}
+.chband h2{margin:0;color:#fff;font-size:1.6rem;letter-spacing:.5px}.chband h2 span{color:#ec008c}
+.chband p{margin:2px 0 0;color:#cfd2da;font-size:.9rem}
+.ico.chi{background:#fff;border:1px solid var(--line)}
+.card.ch{position:relative;overflow:hidden}.card.ch::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#00aeef,#ec008c,#ffd400)}
+.card.ch:hover{border-color:#ec008c}.card.ch .go{color:var(--chc)}
 footer{background:var(--deep);color:#fff;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.88rem}
 footer b{display:block;margin-bottom:4px;font-size:1rem}
 </style>
@@ -51,7 +61,7 @@ footer b{display:block;margin-bottom:4px;font-size:1rem}
 <body>
 <header>
 <div class="logo">AD/ACTION <span>SportEmozioni</span></div>
-<nav><a href="#sport">Sport</a><a href="#app">Le app</a></nav>
+<nav><a href="#sport">Sport</a><a href="#app">Le app</a><a href="#colorhub">Color Hub</a></nav>
 </header>
 <section class="hero">
 <div class="sun" aria-hidden="true"></div>
@@ -73,15 +83,21 @@ footer b{display:block;margin-bottom:4px;font-size:1rem}
 <div class="tile t5"><div class="e" aria-hidden="true">🧗</div><b>Arrampicata</b><span>Pareti da scalare</span></div>
 <div class="tile t6"><div class="e" aria-hidden="true">✨</div><b>E molto altro</b><span>Sempre nuove avventure</span></div>
 </div>
-<h2 id="app">Le tue applicazioni</h2>
+<h2 id="app">AD/ACTION SportEmozioni · le app</h2>
 <p class="sub">Apri, prova e torna qui.</p>
 <div class="grid">
-<a class="card" href="tesseramento.html" target="_blank" rel="noopener"><div class="ico">🪪</div><h3>Tesseramento soci</h3><p>Modulo di tesseramento AD/ACTION SportEmozioni.</p><span class="go">Apri →</span></a>
+<a class="card" href="https://claude.ai/artifact/1x3AueKLfhSrdB1RsMtei4" target="_blank" rel="noopener"><div class="ico">🪪</div><h3>Tesseramento soci</h3><p>Modulo di tesseramento AD/ACTION SportEmozioni.</p><span class="go">Apri →</span></a>
 <a class="card" href="https://sportemozioni.github.io/modulo-incarico/" target="_blank" rel="noopener"><div class="ico">📝</div><h3>Lettera di Incarico 2027</h3><p>Modulo di incarico AD/ACTION per i lavoratori sportivi.</p><span class="go">Apri →</span></a>
 <a class="card" href="https://claude.ai/artifact/H27mcjZzedmCXnWTunY1Ca" target="_blank" rel="noopener"><div class="ico">⏰</div><h3>Promemoria Lettera di Incarico</h3><p>Promemoria per il rinnovo della Lettera di Incarico 2028.</p><span class="go">Apri →</span></a>
-<a class="card" href="estratti-conto.html" target="_blank" rel="noopener"><div class="ico">🏦</div><h3>Estratto conto per nome</h3><p>Carica PDF o Excel della banca: nome, causale e importo raggruppati con il totale.</p><span class="go">Apri →</span></a>
-<a class="card" href="cud.html" target="_blank" rel="noopener"><div class="ico">🧾</div><h3>CUD – Compensi ai soci</h3><p>Importa soci e uscite del conto: compensi e pagamenti alle persone pronti per chi prepara il CUD (Excel, Word, PDF).</p><span class="go">Apri →</span></a>
+<a class="card" href="https://claude.ai/artifact/Ab4oAY5TGppkHq8zBU9h7Q" target="_blank" rel="noopener"><div class="ico">🏦</div><h3>Estratto conto per nome</h3><p>Carica PDF o Excel della banca: nome, causale e importo raggruppati con il totale.</p><span class="go">Apri →</span></a>
+<a class="card" href="https://claude.ai/artifact/Smo4nuvcQFjXGQUPb5yFo2" target="_blank" rel="noopener"><div class="ico">🧾</div><h3>CUD – Compensi ai soci</h3><p>Importa soci e uscite del conto: compensi e pagamenti alle persone pronti per chi prepara il CUD (Excel, Word, PDF).</p><span class="go">Apri →</span></a>
 </div>
+<section id="colorhub">
+<div class="chband"><div class="chmark"><svg viewBox="0 0 48 48" aria-hidden="true" style="isolation:isolate"><circle cx="19" cy="19" r="13" fill="#00aeef" style="mix-blend-mode:multiply"/><circle cx="29" cy="19" r="13" fill="#ec008c" style="mix-blend-mode:multiply"/><circle cx="24" cy="29" r="13" fill="#ffd400" style="mix-blend-mode:multiply"/></svg></div><div><h2>COLOR <span>HUB</span></h2><p>Color Hub S.r.l. · stampa e soluzioni digitali</p></div></div>
+<div class="grid">
+<a class="card ch" href="https://claude.ai/artifact/4bee6DZ9Y3JjnW6cD4GNkW" target="_blank" rel="noopener"><div class="ico chi"><svg viewBox="0 0 48 48" aria-hidden="true" style="isolation:isolate"><circle cx="19" cy="19" r="13" fill="#00aeef" style="mix-blend-mode:multiply"/><circle cx="29" cy="19" r="13" fill="#ec008c" style="mix-blend-mode:multiply"/><circle cx="24" cy="29" r="13" fill="#ffd400" style="mix-blend-mode:multiply"/></svg></div><h3>Scadenze contratti</h3><p>Portafoglio contratti DLL e BNP dei tuoi clienti, con scadenze, priorità, disdette e pianificazione visite.</p><span class="go">Apri →</span></a>
+</div>
+</section>
 </main>
 <footer><b>AD/ACTION SPORTEMOZIONI</b>Via per Zambana Vecchia, 3<br>38097 TERRE D’ADIGE (TN)</footer>
 </body>
