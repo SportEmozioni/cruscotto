@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Color Hub – Portafoglio contratti Daniele</title>
+<meta name="claude:search" content="Cruscotto per controllare le scadenze dei contratti di noleggio e leasing (DLL e BNP Paribas) dei clienti di un consulente Color Hub. Si caricano i file Excel, la pagina incrocia i clienti, mostra contatori, colori di priorità, data di disdetta ed esporta in Excel. Simile a un portafoglio contratti o scadenziario.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f7fb;--sf:#fff;--tx:#14232f;--mu:#566774;--br:#0b4f7a;--ac:#f28c28;--ln:#dce6ee;--deep:#0a3454;
+--r:#c62828;--rb:#fde4e4;--o:#c75d00;--ob:#ffe9d2;--y:#8a6d00;--yb:#fff6c9;--g:#1b7a3d;--gb:#dff3e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c141b;--sf:#15202a;--tx:#e8eef3;--mu:#9fb0bd;--br:#6bbcec;--ac:#ffa84d;--ln:#25333e;--deep:#07243b;--r:#ff8a80;--rb:#4a1d1d;--o:#ffb066;--ob:#4a2e12;--y:#f2d95c;--yb:#40380f;--g:#7ddc9b;--gb:#16381f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c141b;--sf:#15202a;--tx:#e8eef3;--mu:#9fb0bd;--br:#6bbcec;--ac:#ffa84d;--ln:#25333e;--deep:#07243b;--r:#ff8a80;--rb:#4a1d1d;--o:#ffb066;--ob:#4a2e12;--y:#f2d95c;--yb:#40380f;--g:#7ddc9b;--gb:#16381f}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Poppins","Segoe UI",system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deep)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--deep);color:#fff;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.1rem}.logo span{color:#ffa84d}
+header a{color:#e8f1f7;font-size:.88rem;text-decoration:none}
+main{max-width:1200px;margin:0 auto;padding:22px 16px 40px}
+h1{margin:0 0 4px;font-size:1.6rem;font-weight:800;color:var(--br)}
+h2{margin:26px 0 10px;font-size:1.15rem;color:var(--br)}
+.mu{color:var(--mu);font-size:.9rem;margin:0 0 14px}
+.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.drop{background:var(--sf);border:2px dashed var(--ln);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.drop b{font-size:.98rem}.drop small{color:var(--mu)}
+.drop input{font:inherit;font-size:.82rem;max-width:100%}
+.drop .ok{color:var(--g);font-size:.82rem;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.k{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:var(--tx)}
+.k:hover,.k.on{border-color:var(--ac)}
+.k .n{display:block;font-size:1.7rem;font-weight:800;line-height:1.1}.k .l{font-size:.78rem;color:var(--mu)}
+.k.r{background:var(--rb)}.k.r .n{color:var(--r)}.k.o{background:var(--ob)}.k.o .n{color:var(--o)}.k.y{background:var(--yb)}.k.y .n{color:var(--y)}.k.g{background:var(--gb)}.k.g .n{color:var(--g)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+.bar input,.bar select,.bar button,.btn{font:inherit;font-size:.9rem;padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--tx)}
+.btn{background:var(--ac);color:#1b1206;border:0;font-weight:600;cursor:pointer}
+.bar input[type=number]{width:80px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}.fl label{display:flex;flex-direction:column;font-size:.75rem;color:var(--mu);gap:3px}.fl input,.fl select{width:100%;font:inherit;font-size:.88rem;padding:7px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+th:first-child,td:first-child{position:sticky;left:0;z-index:2}td:first-child{background:var(--sf);min-width:190px}th:first-child{z-index:3}td small{color:var(--mu)}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:1000px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--deep);color:#fff;position:sticky;top:0;white-space:nowrap}
+td.num{white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:600;white-space:nowrap;font-size:.78rem}
+.s-r{background:var(--rb);color:var(--r)}.s-o{background:var(--ob);color:var(--o)}.s-y{background:var(--yb);color:var(--y)}.s-g{background:var(--gb);color:var(--g)}.s-n{background:var(--ln);color:var(--mu)}
+tr.r td:first-child{border-left:5px solid var(--r)}tr.o td:first-child{border-left:5px solid var(--o)}tr.y td:first-child{border-left:5px solid var(--y)}tr.g td:first-child{border-left:5px solid var(--g)}tr.n td:first-child{border-left:5px solid var(--ln)}
+td input{width:62px;font:inherit;font-size:.82rem;padding:3px 5px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--tx)}
+.warn{color:var(--r);font-weight:600}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.88rem}
+summary{cursor:pointer;font-weight:600}
+li{margin:2px 0}
+.msg{margin:10px 0;color:var(--mu);font-size:.9rem}
+footer{background:var(--deep);color:#fff;text-align:center;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="logo">COLOR <span>HUB</span> · Portafoglio contratti</div><a href="https://claude.ai/artifact/DypsxhP92aYArgKqAGNGUX">← Cruscotto</a></header>
+<main>
+<h1>Controllo scadenze contratti</h1>
+<p class="mu">Carica i file Excel: il portafoglio si aggiorna da solo. I file restano sul tuo dispositivo. Il file CLIENTI DANIELE decide quali clienti compaiono; DLL e BNP servono solo a recuperare i contratti.</p>
+<div class="up">
+<label class="drop"><b>1 · CLIENTI DANIELE</b><small>Elenco ufficiale dei tuoi clienti</small><input type="file" id="f-dan" accept=".xlsx,.xls,.xlsm,.csv"><span class="ok" id="o-dan"></span></label>
+<label class="drop"><b>2 · CLIENTI DLL</b><small>Leasing / locazione operativa DLL</small><input type="file" id="f-dll" accept=".xlsx,.xls,.xlsm,.csv" multiple><span class="ok" id="o-dll"></span></label>
+<label class="drop"><b>3 · CLIENTI BNP</b><small>Seleziona insieme i 3 file BNP Paribas</small><input type="file" id="f-bnp" accept=".xlsx,.xls,.xlsm,.csv" multiple><span class="ok" id="o-bnp"></span></label>
+</div>
+<div class="msg" id="msg">In attesa dei file…</div>
+<div id="dash" hidden>
+<h2>Cruscotto</h2>
+<div class="kpis" id="kpis"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="Cerca cliente, contratto, matricola…">
+<select id="fs"><option value="">DLL + BNP</option><option>DLL</option><option>BNP</option></select>
+<label>Preavviso predefinito (giorni) <input type="number" id="pre" value="90" min="0"></label>
+<button class="btn" id="exp">Esporta tutto</button><button class="btn" id="exp2">Esporta solo i filtrati</button>
+</div>
+<div class="fl">
+<label>Priorità<select id="f-pri"><option value="">Tutte</option><option value="exp">Solo scaduti</option><option value="r">Rosso (≤ 30 gg e scaduti)</option><option value="o">Arancione (31–60 gg)</option><option value="y">Giallo (61–90 gg)</option><option value="g">Verde (oltre 90 gg)</option><option value="n">Senza data</option></select></label>
+<label>Zona / Provincia<select id="f-zon"><option value="">Tutte</option></select></label>
+<label>N. contratto<input id="f-ctr" placeholder="es. 12345"></label>
+<label>Tipologia<select id="f-tipo"><option value="">Tutte</option></select></label>
+<label>Modello contiene<input id="f-mod" list="dl-mod" placeholder="es. C3922"></label>
+<label>Comune<select id="f-com"><option value="">Tutti</option></select></label>
+<label>Canone da (€)<input type="number" id="f-cmin" min="0" step="any"></label>
+<label>Canone fino a (€)<input type="number" id="f-cmax" min="0" step="any"></label>
+<label>Scadenza dal<input type="date" id="f-dal"></label>
+<label>Scadenza al<input type="date" id="f-al"></label>
+<label>Disdetta<select id="f-dis"><option value="">Tutte</option><option value="1">Da inviare ora</option></select></label>
+<label>&nbsp;<button class="btn" id="f-rst" type="button">Azzera filtri</button></label>
+</div><datalist id="dl-mod"></datalist>
+<div class="fl"><b style="grid-column:1/-1">Pianifica le visite: <span id="nsel">0 clienti selezionati</span></b>
+<label>Data visita<input type="date" id="c-d"></label><label>Ora inizio<input type="time" id="c-h" value="09:00"></label><label>Durata visita (min)<input type="number" id="c-m" value="60" min="15" step="15"></label><label>Spostamento (min)<input type="number" id="c-t" value="30" min="0" step="5"></label>
+<label>&nbsp;<button class="btn" id="c-all" type="button">Seleziona i clienti mostrati</button></label><label>&nbsp;<button class="btn" id="c-none" type="button">Deseleziona tutti</button></label><label>&nbsp;<button class="btn" id="c-ics" type="button">Metti in calendario (.ics)</button></label></div>
+<p class="mu" id="cnt"></p>
+<div class="tw"><table><thead><tr><th>Cliente</th><th>Priorità</th><th>Società</th><th>Contratto</th><th>Tipo</th><th>Scadenza</th><th>Giorni</th><th>Preavviso</th><th>Disdetta entro</th><th>Canone</th><th>Modello</th><th>Matricola</th><th>Comune</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div id="extra"></div>
+<h2>Storico elaborazioni</h2>
+<div id="hist" class="mu"></div>
+</div>
+</main>
+<footer><b>COLOR HUB S.r.l.</b> · Daniele Aldrighetti · consulente tecnico stampa e soluzioni digitali</footer>
+<script>
+const $=s=>document.querySelector(s);
+const FILES={dan:[],dll:[],bnp:[]};
+const SYN={
+rag:['rag sociale','rag soc','denominazione sociale','cliente finale','locatario','lessee','customer name','ragione sociale','cliente','denominazione','nome cliente','intestatario','customer','azienda','nominativo','ragione'],
+piva:['partita iva','p iva','piva','vat','codice fiscale','cod fiscale','cf'],
+cod:['codice cliente','cod cliente','id cliente','customer code'],
+ctr:['numero contratto','n contratto','nr contratto','num contratto','=contratto','=contract','contract number','=numero','=n','=codice contratto','=id contratto'],
+ind:['indirizzo','via','address'],
+com:['comune','citta','localita','city'],
+tipo:['tipologia','tipo contratto','=tipo','prodotto','formula'],
+dec:['data decorrenza','decorrenza','data inizio','inizio'],
+sca:['data scadenza','scadenza','scad','data fine','fine contratto','data termine','termine','fine locazione','fine noleggio','end date','expiry','fine'],
+can:['importo canone','canone mensile','canone','=rata','=importo'],
+mod:['modello','descrizione bene','periferica','=bene','macchina','=descrizione'],
+mat:['matricola','seriale','serial number','serial','sn'],
+ref:['referente commerciale','referente','commerciale','agente'],
+note:['note','annotazioni'],zon:['zona','area','zona commerciale'],prov:['provincia','prov','pr'],cap:['cap','codice postale'],tel:['telefono','tel','cellulare','cell','telefono cliente'],mail:['email','e mail','mail','pec'],dur:['durata mesi','durata contratto','durata in mesi','durata','numero mesi','n mesi','numero rate','n rate']};
+const norm=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const LEG=new Set(['srl','spa','snc','sas','sapa','srls','ss','ssd','asd','coop','scarl','soc','societa','di','e','c','dei','the']);
+const nn=s=>norm(s).split(' ').filter(w=>w&&!LEG.has(w)).join(' ');
+const pv=v=>{const s=String(v==null?'':v).replace(/\W/g,'').toUpperCase().replace(/^IT(?=\d{11}$)/,'');return s.length>=8?s:''};
+function mapHeader(row){const hs=row.map(norm),tr=[];
+ hs.forEach((h,c)=>{if(!h)return;for(const f in SYN)SYN[f].forEach(s=>{const ex=s[0]==='=';if(ex)s=s.slice(1);const sc=h===s?100+s.length:(!ex&&(' '+h+' ').includes(' '+s+' ')?s.length:0);if(sc)tr.push([sc,f,c])})});
+ tr.sort((a,b)=>b[0]-a[0]);const m={},uc=new Set();
+ tr.forEach(([sc,f,c])=>{if(!(f in m)&&!uc.has(c)){m[f]=c;uc.add(c)}});return m}
+function mesi(s){s=s.toLowerCase().slice(0,3);const a=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],b=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];const i=a.indexOf(s);return i>=0?i:b.indexOf(s)}
+function pd(v){if(v==null||v==='')return null;
+ if(v instanceof Date){if(isNaN(v))return null;const d=new Date(v.getTime()+12*36e5);return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+ if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5)+12*36e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+ const s=String(v).trim();let m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+ if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])}
+ m=s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+ m=s.match(/^(\d{1,2})[\s\/.\-]+([a-zA-Z]{3,})\.?[\s\/.\-]+(\d{2,4})/);if(m){const i=mesi(m[2]);if(i>=0){let y=+m[3];if(y<100)y+=2000;return new Date(y,i,+m[1])}}
+ m=s.match(/^(\d{1,2})[\/.\-](\d{4})$/);if(m)return new Date(+m[2],+m[1],0);
+ m=s.match(/^(\d{5})(\.\d+)?$/);if(m&&+m[1]>20000&&+m[1]<80000){const d=new Date(Math.round((+s-25569)*864e5)+12*36e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
+ m=s.match(/^(20\d{2})(\d{2})(\d{2})$/);return m?new Date(+m[1],m[2]-1,+m[3]):null}
+const fd=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'';
+async function parseFile(file,grp){
+ const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const out=[];
+ wb.SheetNames.forEach(sn=>{
+  const a=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});
+  let best=-1,bm=null,bs=0;
+  for(let i=0;i<Math.min(a.length,25);i++){const m=mapHeader(a[i]),n=Object.keys(m).length;if(n>bs){bs=n;best=i;bm=m}}
+  if(bs<2)return;const hd=a[best].map((h,c)=>String(h||'Colonna '+(c+1)));HD[grp]=[...new Set([...(HD[grp]||[]),...hd])];applyOv(bm,hd,grp);if(grp!=='dan')fbDates(bm,a,best);MAPS[file.name+' › '+sn]=Object.entries(bm).map(([f,c])=>f+' = '+hd[c]).join(' · ')+' | non riconosciute: '+hd.filter((h,c)=>h&&!Object.values(bm).includes(c)).join(', ');
+  for(let i=best+1;i<a.length;i++){const r=a[i];if(!r.some(x=>x!==''))continue;
+   const g=f=>bm[f]==null?'':r[bm[f]];const raw={};hd.forEach((h,c)=>{raw[h]=r[c]});
+   out.push({file:file.name,sheet:sn,rag:String(g('rag')).trim(),piva:pv(g('piva')),cod:norm(g('cod')),ctr:String(g('ctr')).trim(),ind:g('ind'),com:g('com'),tipo:g('tipo'),dec:pd(g('dec')),sca:pd(g('sca'))||addM(pd(g('dec')),g('dur')),can:g('can'),mod:g('mod'),mat:g('mat'),ref:g('ref'),note:g('note'),zon:String(g('zon')).trim(),prov:String(g('prov')).trim(),cap:g('cap'),tel:g('tel'),mail:g('mail'),raw})}
+ });return out}
+let ALL=[],UNM=[],NOC=[],UNC=[],CLS=[],STATE={rng:'',fs:'',q:''};const SEL=new Set(),MAPS={},HD={},FILEOBJ={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function build(){
+ const P=new Map(),C=new Map(),K=new Map(),N=new Map();
+ FILES.dan.forEach(r=>{if(r.piva)P.set(r.piva,r.rag);if(r.cod)C.set(r.cod,r.rag);if(r.ctr)K.set(norm(r.ctr),r.rag);const n=nn(r.rag);if(n)N.set(n,r.rag)});
+ const hit=new Set();ALL=[];
+ [['DLL',FILES.dll],['BNP',FILES.bnp]].forEach(([fonte,rows])=>rows.forEach((r,i)=>{
+  const n=nn(r.rag);let ok=false;
+  let dn='';if(r.piva&&P.has(r.piva)){ok=true;dn=P.get(r.piva)}else if(r.cod&&C.has(r.cod)){ok=true;dn=C.get(r.cod)}else if(r.ctr&&K.has(norm(r.ctr))){ok=true;dn=K.get(norm(r.ctr))}else if(n&&N.has(n)){ok=true;hit.add(n)}
+  if(!ok)return;if(n)hit.add(n);if(dn)hit.add(nn(dn));
+  const c={...r,rag:r.rag||dn,fonte,ref:r.ref||'Daniele Aldrighetti'};c.key=fonte+'|'+(norm(r.ctr)||n)+'|'+norm(r.mat)+'|'+(norm(r.mod)||i);ALL.push(c)}));
+ matchAll();
+ const keys=ALL.map(c=>c.key),prev=store.get('ch_prev',null);
+ let gone=[],added=0;
+ if(prev){const ps=new Set(prev.map(x=>x.k)),cs=new Set(keys);gone=prev.filter(x=>!cs.has(x.k));added=keys.filter(k=>!ps.has(k)).length}
+ store.set('ch_prev',ALL.map(c=>({k:c.key,l:c.rag+' – '+(c.ctr||'s/n')+' ('+c.fonte+')'})));
+ const T=today();const sc=ALL.filter(c=>c.sca&&c.sca<T).length;
+ const h=store.get('ch_hist',[]);const e={d:new Date().toLocaleString('it-IT'),t:ALL.length,dll:ALL.filter(c=>c.fonte==='DLL').length,bnp:ALL.filter(c=>c.fonte==='BNP').length,sc,n:added,g:gone.length};
+ if(h.length&&h[0].t===e.t&&h[0].sc===e.sc&&h[0].dll===e.dll)h[0]=e;else h.unshift(e);store.set('ch_hist',h.slice(0,30));
+ STATE.gone=gone;fillOpts();render()}
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const days=c=>c.sca?Math.round((c.sca-today())/864e5):null;
+const cls=d=>d==null?'n':d<=30?'r':d<=60?'o':d<=90?'y':'g';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const inR=(d,r)=>r===''?true:r==='noc'?false:r==='exp'?d!=null&&d<0:d!=null&&d>=0&&d<=+r;
+function pre(c){const m=store.get('ch_pre',{});return m[c.key]!=null?m[c.key]:(+$('#pre').value||0)}
+function applyOv(bm,hd,g){const o=store.get('ch_ov',{})[g]||{};for(const f in o){const i=hd.findIndex(h=>norm(h)===o[f]);if(i>=0){for(const k in bm)if(bm[k]===i)delete bm[k];bm[f]=i}}}
+function addM(d,m){const n=parseInt(String(m==null?'':m).replace(/\D/g,''),10);return d&&n>0&&n<=240?new Date(d.getFullYear(),d.getMonth()+n,d.getDate()):null}
+function fbDates(bm,a,best){
+ const used=new Set(Object.values(bm)),cand=[];
+ const isD=v=>v instanceof Date||(typeof v==='string'&&/^\s*\d{1,2}[\/.\-\s][\da-zA-Z]{1,9}[\/.\-\s]\d{2,4}\s*$/.test(v));
+ for(let c=0;c<a[best].length;c++){if(used.has(c))continue;const vs=a.slice(best+1,best+200).map(r=>r[c]).filter(v=>v!=='');if(vs.length<2||vs.filter(isD).length/vs.length<.6)continue;
+  const ts=vs.map(pd).filter(Boolean).map(d=>d.getTime()).sort((x,y)=>x-y);if(ts.length)cand.push([c,ts[ts.length>>1]])}
+ cand.sort((x,y)=>x[1]-y[1]);
+ if(bm.sca==null&&cand.length){const x=cand[cand.length-1];bm.sca=x[0];cand.pop()}
+ if(bm.dec==null&&cand.length)bm.dec=cand[0][0]}
+async function reparse(){$('#msg').textContent='Rilettura con le colonne scelte…';for(const g of ['dan','dll','bnp']){if(!FILEOBJ[g])continue;FILES[g]=[];HD[g]=[];for(const f of FILEOBJ[g])FILES[g].push(...await parseFile(f,g))}build();$('#msg').textContent='Portafoglio aggiornato con le colonne scelte.'}
+function correggi(){
+ const FL=[['rag','Cliente'],['sca','Scadenza'],['dec','Decorrenza'],['ctr','N. contratto'],['mod','Modello'],['mat','Matricola'],['can','Canone'],['com','Comune'],['zon','Zona'],['prov','Provincia']],ov=store.get('ch_ov',{}),nm={dan:'CLIENTI DANIELE',dll:'DLL',bnp:'BNP'};
+ return '<details'+(ALL.some(c=>!c.sca)?' open':'')+'><summary>Correggi colonne (se un dato manca o è sbagliato)</summary>'+['dan','dll','bnp'].filter(g=>(HD[g]||[]).length).map(g=>`<p><b>${nm[g]}</b></p><div class="fl">`+FL.map(([f,l])=>`<label>${l}<select data-g="${g}" data-f="${f}"><option value="">automatica</option>${HD[g].map(h=>`<option value="${esc(norm(h))}" ${(ov[g]||{})[f]===norm(h)?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`).join('')+'</div>').join('')+'</details>'}
+const FS={pri:'',tipo:'',mod:'',com:'',zon:'',ctr:'',cmin:'',cmax:'',dal:'',al:'',dis:''};
+function matchAll(){
+ const D=FILES.dan.filter(d=>d.rag||d.piva).map((d,i)=>({...d,id:'c'+i,toks:nn(d.rag).split(' ').filter(Boolean)}));CLS=D;
+ const P=new Map(),C=new Map(),K=new Map(),N=new Map();
+ D.forEach(d=>{if(d.piva)P.set(d.piva,d);if(d.cod)C.set(d.cod,d);if(d.ctr)K.set(norm(d.ctr),d);const n=d.toks.join(' ');if(n&&!N.has(n))N.set(n,d)});
+ const fz=t=>{if(!t.length)return null;let best=null,bs=0;const a=new Set(t);
+  D.forEach(d=>{if(!d.toks.length)return;const b=new Set(d.toks);let i=0;a.forEach(x=>{if(b.has(x))i++});const m=Math.min(a.size,b.size);
+   const sub=i===m&&(m>=2||t.some(x=>x.length>=6&&b.has(x)));const s=i/(a.size+b.size-i);if((sub||s>=.6)&&s>bs){bs=s;best=d}});return best};
+ const used=new Set();ALL=[];UNC=[];
+ [['DLL',FILES.dll],['BNP',FILES.bnp]].forEach(([fonte,rows])=>rows.forEach((r,i)=>{
+  const t=nn(r.rag).split(' ').filter(Boolean),n=t.join(' ');
+  let d=(r.piva&&P.get(r.piva))||(r.cod&&C.get(r.cod))||(r.ctr&&K.get(norm(r.ctr)))||(n&&N.get(n))||null,ap=false;
+  if(!d){d=fz(t);ap=!!d}
+  if(!d){UNC.push({...r,fonte});return}
+  used.add(d.id);
+  const c={...r,fonte,cid:d.id,cli:d,ap,rag:d.rag||r.rag,ind:r.ind||d.ind,com:r.com||d.com,ref:d.ref||r.ref||'Daniele Aldrighetti'};
+  c.key=fonte+'|'+(norm(r.ctr)||n)+'|'+norm(r.mat)+'|'+(norm(r.mod)||i);ALL.push(c)}));
+ NOC=D.filter(d=>!used.has(d.id));UNM=NOC.map(d=>d.rag)}
+function nocList(q){
+ if(STATE.fs||!(STATE.rng===''||STATE.rng==='noc')||FS.pri||FS.tipo||FS.mod||FS.cmin!==''||FS.cmax!==''||FS.dal||FS.al||FS.dis||FS.ctr)return [];
+ return NOC.filter(d=>(!FS.zon||norm(d.zon||d.prov||'')===FS.zon)&&(!FS.com||norm(d.com)===FS.com)&&(!q||norm([d.rag,d.com,d.ind].join(' ')).includes(q))).map(d=>({none:true,cid:d.id,cli:d,rag:d.rag,com:d.com,ind:d.ind}))}
+function nocRow(c){const d=c.cli;return `<tr class="n"><td class="cl"><input type="checkbox" class="sel" data-c="${c.cid}" ${SEL.has(c.cid)?'checked':''}> <b>${esc(c.rag)}</b><br><small>${esc(c.com)}${d.zon||d.prov?' · '+esc(d.zon||d.prov):''}</small></td><td><span class="pill s-n">Nessun contratto trovato</span></td><td colspan="11">${esc([d.ind,d.cap,d.com].filter(Boolean).join(' '))} ${esc(d.tel)} ${esc(d.mail)}</td></tr>`}
+function ics(){
+ if(!SEL.size||!$('#c-d').value){$('#msg').textContent='Seleziona almeno un cliente e scegli la data della visita.';return null}
+ const info=new Map();CLS.forEach(d=>info.set(d.id,{d,cs:[]}));ALL.forEach(c=>{const x=info.get(c.cid);if(x)x.cs.push(c)});
+ const [Y,M,Dd]=$('#c-d').value.split('-').map(Number),[h,mi]=($('#c-h').value||'09:00').split(':').map(Number);
+ let t=new Date(Y,M-1,Dd,h,mi);const dur=+$('#c-m').value||60,tr=+$('#c-t').value||0,z=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'T'+z(d.getHours())+z(d.getMinutes())+'00',e=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),NL='\r\n';
+ const o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Color Hub//Visite//IT','CALSCALE:GREGORIAN'];
+ [...SEL].forEach((id,i)=>{const x=info.get(id);if(!x)return;const d=x.d,en=new Date(t.getTime()+dur*6e4);
+  const ds=[d.tel&&'Tel: '+d.tel,d.mail&&'Email: '+d.mail].filter(Boolean).concat(x.cs.map(c=>[c.fonte,c.ctr,c.mod,c.mat&&'matr. '+c.mat,c.can&&'canone '+c.can,'scade '+(fd(c.sca)||'n/d')].filter(Boolean).join(' · '))).join('\n')||'Nessun contratto DLL/BNP trovato';
+  o.push('BEGIN:VEVENT','UID:ch-'+Date.now()+'-'+i+'@colorhub','DTSTAMP:'+f(new Date()),'DTSTART:'+f(t),'DTEND:'+f(en),'SUMMARY:'+e('Visita '+d.rag),'LOCATION:'+e([d.ind,d.cap,d.com].filter(Boolean).join(' ')),'DESCRIPTION:'+e(ds),'END:VEVENT');
+  t=new Date(en.getTime()+tr*6e4)});
+ o.push('END:VCALENDAR');return o.join(NL)+NL}
+const num=v=>{if(typeof v==='number')return v;let s=String(v==null?'':v).replace(/[^\d,.\-]/g,'');if(!s)return null;if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}const n=parseFloat(s);return isNaN(n)?null:n};
+function matches(c,q){
+ if(STATE.fs&&c.fonte!==STATE.fs)return false;
+ const d=days(c);if(!inR(d,STATE.rng))return false;
+ if(q&&!norm([c.rag,c.ctr,c.mat,c.mod,c.com].join(' ')).includes(q))return false;
+ const k=cls(d);
+ if(FS.pri==='exp'){if(!(d!=null&&d<0))return false}else if(FS.pri&&k!==FS.pri)return false;
+ if(FS.tipo&&norm(c.tipo)!==FS.tipo)return false;
+ if(FS.com&&norm(c.com)!==FS.com)return false;
+ if(FS.zon&&norm(c.cli?(c.cli.zon||c.cli.prov):'')!==FS.zon)return false;
+ if(FS.ctr&&!norm(c.ctr).includes(norm(FS.ctr)))return false;
+ if(FS.mod&&!norm(c.mod).includes(norm(FS.mod)))return false;
+ const n=num(c.can);if(FS.cmin!==''&&(n==null||n<+FS.cmin))return false;if(FS.cmax!==''&&(n==null||n>+FS.cmax))return false;
+ if(FS.dal){const x=pd(FS.dal);if(!c.sca||c.sca<x)return false}
+ if(FS.al){const x=pd(FS.al);if(!c.sca||c.sca>x)return false}
+ if(FS.dis){if(!c.sca)return false;const T=today(),dis=new Date(c.sca.getFullYear(),c.sca.getMonth(),c.sca.getDate()-pre(c));if(!(dis<T&&c.sca>=T))return false}
+ return true}
+function fillOpts(){
+ const u=f=>{const m=new Map();ALL.forEach(c=>{const v=String(c[f]==null?'':c[f]).trim();if(v)m.set(norm(v),v)});return [...m.entries()].sort((a,b)=>a[1].localeCompare(b[1],'it'))};
+ const so=(id,f)=>{$(id).innerHTML='<option value="">Tutti</option>'+u(f).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')};
+ so('#f-tipo','tipo');FS.tipo=FS.com=FS.zon='';
+ const zz=(id,fn)=>{const m=new Map();CLS.forEach(d=>{const v=String(fn(d)||'').trim();if(v)m.set(norm(v),v)});if(id==='#f-com')ALL.forEach(c=>{const v=String(c.com||'').trim();if(v)m.set(norm(v),v)});$(id).innerHTML='<option value="">Tutti</option>'+[...m.entries()].sort((a,b)=>a[1].localeCompare(b[1],'it')).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')};
+ zz('#f-com',d=>d.com);zz('#f-zon',d=>d.zon||d.prov);
+ $('#dl-mod').innerHTML=u('mod').slice(0,300).map(([k,v])=>`<option value="${esc(v)}">`).join('')}
+function render(){
+ $('#dash').hidden=false;const D=ALL.map(days);
+ const K=[['','Contratti totali',ALL.length,''],['DLL','Contratti DLL',ALL.filter(c=>c.fonte==='DLL').length,''],['BNP','Contratti BNP',ALL.filter(c=>c.fonte==='BNP').length,''],
+ ['exp','Già scaduti',D.filter(d=>inR(d,'exp')).length,'r'],['30','Entro 30 giorni',D.filter(d=>inR(d,30)).length,'r'],['60','Entro 60 giorni',D.filter(d=>inR(d,60)).length,'o'],['90','Entro 90 giorni',D.filter(d=>inR(d,90)).length,'y'],['180','Entro 180 giorni',D.filter(d=>inR(d,180)).length,'g'],['noc','Clienti senza contratti',NOC.length,'']];
+ $('#kpis').innerHTML=K.map(([v,l,n,c])=>`<button class="k ${c} ${(v===STATE.rng||v===STATE.fs)&&v!==''?'on':''}" data-v="${v}"><span class="n">${n}</span><span class="l">${l}</span></button>`).join('');
+ const q=norm(STATE.q);
+ const L=ALL.filter(c=>matches(c,q))
+  .sort((a,b)=>(a.sca?a.sca.getTime():9e15)-(b.sca?b.sca.getTime():9e15));
+ STATE.cur=L;STATE.vis=L.map(c=>c.cid).concat(nocList(q).map(c=>c.cid));$('#nsel').textContent=SEL.size+' clienti selezionati';$('#cnt').textContent=L.length+' contratti mostrati · clienti in elenco Daniele: '+CLS.length+' (senza contratti trovati: '+NOC.length+'). Le fasce sono progressive a partire da oggi; i contratti già scaduti sono sempre in rosso.';
+ const T=today();
+ $('#tb').innerHTML=L.concat(nocList(q)).map(c=>{if(c.none)return nocRow(c);const d=days(c),k=cls(d),p=pre(c),dis=c.sca?new Date(c.sca.getFullYear(),c.sca.getMonth(),c.sca.getDate()-p):null;
+  const late=dis&&dis<T&&c.sca>=T;
+  return `<tr class="${k}"><td class="cl"><input type="checkbox" class="sel" data-c="${c.cid}" ${SEL.has(c.cid)?'checked':''}> <b>${esc(c.rag)||'(cliente non indicato)'}</b>${c.ap?' <span class="pill s-y" title="Abbinato per nome simile: verifica">≈ verifica</span>':''}<br><small>${esc(c.com)}${c.cli&&(c.cli.zon||c.cli.prov)?' · '+esc(c.cli.zon||c.cli.prov):''}</small></td><td><span class="pill s-${k}">${k==='r'?(d<0?'Scaduto':'≤ 30 gg'):k==='o'?'≤ 60 gg':k==='y'?'≤ 90 gg':k==='g'?'> 90 gg':'Senza data'}</span></td><td>${c.fonte}</td><td>${esc(c.ctr)}</td><td>${esc(c.tipo)}</td><td class="num">${fd(c.sca)}</td><td class="num">${d==null?'':d}</td><td><input type="number" min="0" value="${p}" data-k="${esc(c.key)}" aria-label="Preavviso in giorni"></td><td class="num ${late?'warn':''}">${fd(dis)}${late?' ⚠ da inviare':''}</td><td class="num">${esc(c.can)}</td><td>${esc(c.mod)}</td><td>${esc(c.mat)}</td><td>${esc(c.com)}</td></tr>`}).join('')||'<tr><td colspan="13">Nessun contratto con questi filtri.</td></tr>';
+ let x='';
+ if(STATE.gone&&STATE.gone.length)x+=`<details open><summary>${STATE.gone.length} contratti non più presenti rispetto all’ultima elaborazione</summary><ul>${STATE.gone.map(g=>'<li>'+esc(g.l)+'</li>').join('')}</ul></details>`;
+ if(UNM.length)x+=`<details><summary>${UNM.length} clienti di CLIENTI DANIELE senza contratti DLL/BNP</summary><ul>${UNM.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul></details>`;
+ if(UNC.length)x+=`<details><summary>${UNC.length} righe DLL/BNP non abbinate a nessun cliente di Daniele (controlla se manca qualcuno)</summary><ul>${UNC.slice(0,500).map(g=>'<li>'+esc(g.fonte+' · '+g.rag+' · '+(g.ctr||'')+' · '+fd(g.sca))+'</li>').join('')}</ul></details>`;
+ const nd=ALL.filter(c=>!c.sca).length;if(nd)x=`<p class="warn">⚠ ${nd} contratti su ${ALL.length} senza data di scadenza: scegli la colonna giusta in «Correggi colonne» qui sotto.</p>`+x;
+ x+=correggi();
+ x+=`<details><summary>Colonne riconosciute nei file</summary><ul>${Object.entries(MAPS).map(([k,v])=>'<li><b>'+esc(k)+'</b>: '+esc(v)+'</li>').join('')}</ul></details>`;
+ $('#extra').innerHTML=x;
+ $('#hist').innerHTML=store.get('ch_hist',[]).map(h=>`<div>${esc(h.d)} · ${h.t} contratti (DLL ${h.dll}, BNP ${h.bnp}) · scaduti ${h.sc} · nuovi ${h.n} · non più presenti ${h.g}</div>`).join('')}
+$('#kpis').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;const v=b.dataset.v;
+ if(v==='DLL'||v==='BNP'){STATE.fs=STATE.fs===v?'':v;STATE.rng=''}else if(v===''){STATE.fs='';STATE.rng=''}else{STATE.rng=STATE.rng===v?'':v}
+ $('#fs').value=STATE.fs;render()});
+$('#q').oninput=e=>{STATE.q=e.target.value;render()};
+$('#fs').onchange=e=>{STATE.fs=e.target.value;render()};
+$('#pre').onchange=render;
+const bind=(id,k,ev)=>$(id).addEventListener(ev,e=>{FS[k]=e.target.value;render()});
+$('#extra').addEventListener('change',async e=>{const g=e.target.dataset.g,f=e.target.dataset.f;if(!g)return;const o=store.get('ch_ov',{});o[g]=o[g]||{};if(e.target.value)o[g][f]=e.target.value;else delete o[g][f];store.set('ch_ov',o);await reparse()});
+bind('#f-zon','zon','change');bind('#f-ctr','ctr','input');bind('#f-pri','pri','change');
+$('#tb').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;e.target.checked?SEL.add(c):SEL.delete(c);render()});
+$('#c-all').onclick=()=>{(STATE.vis||[]).forEach(i=>SEL.add(i));render()};
+$('#c-none').onclick=()=>{SEL.clear();render()};
+$('#c-ics').onclick=async()=>{const o=ics();if(!o)return;try{const dl=await claude.use('downloads');if(!dl){$('#msg').textContent='Il download non è disponibile in questa vista: apri la pagina da claude.ai.';return}await dl.save({filename:'VISITE_COLOR_HUB.ics',data:new Blob([o],{type:'text/calendar'})})}catch(e){if(!e||e.code!=='declined')$('#msg').textContent='Salvataggio non riuscito.'}};bind('#f-tipo','tipo','change');bind('#f-com','com','change');bind('#f-mod','mod','input');bind('#f-cmin','cmin','input');bind('#f-cmax','cmax','input');bind('#f-dal','dal','change');bind('#f-al','al','change');bind('#f-dis','dis','change');
+$('#f-rst').onclick=()=>{Object.keys(FS).forEach(k=>FS[k]='');document.querySelectorAll('.fl input,.fl select').forEach(e=>e.value='');STATE.rng='';STATE.fs='';STATE.q='';$('#q').value='';$('#fs').value='';render()};
+$('#tb').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const m=store.get('ch_pre',{});m[k]=Math.max(0,+e.target.value||0);store.set('ch_pre',m);render()});
+async function load(id,key){const fl=[...$('#f-'+id).files];if(!fl.length)return;$('#msg').textContent='Lettura in corso…';
+ try{FILES[key]=[];HD[key]=[];FILEOBJ[key]=fl;for(const f of fl)FILES[key].push(...await parseFile(f,key));
+  $('#o-'+id).textContent='✓ '+fl.length+' file · '+FILES[key].length+' righe';
+  if(FILES.dan.length&&(FILES.dll.length||FILES.bnp.length)){build();$('#msg').textContent='Portafoglio aggiornato il '+new Date().toLocaleString('it-IT')+'.'}
+  else $('#msg').textContent='Carica CLIENTI DANIELE e almeno un file DLL o BNP.'}
+ catch(err){$('#msg').textContent='Non riesco a leggere uno dei file: controlla che sia un Excel valido.'}}
+$('#f-dan').onchange=()=>load('dan','dan');$('#f-dll').onchange=()=>load('dll','dll');$('#f-bnp').onchange=()=>load('bnp','bnp');
+async function doExp(src){
+ const L=src.slice().sort((a,b)=>(a.sca?a.sca.getTime():9e15)-(b.sca?b.sca.getTime():9e15));
+ const a=L.map(c=>{const d=days(c),p=pre(c);return{'Referente commerciale':c.ref,'Zona/Provincia':c.cli?(c.cli.zon||c.cli.prov):'','Telefono':c.cli?c.cli.tel:'','Email':c.cli?c.cli.mail:'','Ragione sociale':c.rag,'Indirizzo':c.ind,'Comune':c.com,'Tipologia':c.tipo,'Società finanziaria':c.fonte,'Numero contratto':c.ctr,'Data decorrenza':fd(c.dec),'Data scadenza':fd(c.sca),'Giorni alla scadenza':d==null?'':d,'Preavviso (giorni)':p,'Disdetta entro':c.sca?fd(new Date(c.sca.getFullYear(),c.sca.getMonth(),c.sca.getDate()-p)):'','Canone':c.can,'Modello':c.mod,'Matricola':c.mat,'Note':c.note}});
+ const o=L.map(c=>({'Fonte':c.fonte,'File':c.file,'Foglio':c.sheet,...Object.fromEntries(Object.entries(c.raw).map(([k,v])=>[k,v instanceof Date?fd(pd(v)):v]))}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(a),'PORTAFOGLIO');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(o),'Dati originali');
+ const rw=r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v instanceof Date?fd(pd(v)):v]));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(CLS.map(d=>({...rw(d.raw),'Contratti trovati':ALL.filter(c=>c.cid===d.id).length}))),'Clienti Daniele');
+ if(UNC.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(UNC.map(c=>({'Fonte':c.fonte,'File':c.file,...rw(c.raw)}))),'Contratti non abbinati');
+ const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+ try{const dl=await claude.use('downloads');if(!dl){$('#msg').textContent='Il download non è disponibile in questa vista: apri la pagina da claude.ai.';return}
+  await dl.save({filename:'PORTAFOGLIO_CONTRATTI_DANIELE.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})})}
+ catch(e){if(!e||e.code!=='declined')$('#msg').textContent='Salvataggio non riuscito.'}}
+$('#exp').onclick=()=>doExp(ALL);$('#exp2').onclick=()=>doExp(STATE.cur||[]);
+</script>
+</body>
+</html>
