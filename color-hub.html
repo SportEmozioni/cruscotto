@@ -58,7 +58,7 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:22px 20px cal
 </style>
 </head>
 <body>
-<header><div class="logo">COLOR <span>HUB</span> · Portafoglio contratti</div><a href="https://claude.ai/artifact/DypsxhP92aYArgKqAGNGUX">← Cruscotto</a></header>
+<header><div class="logo">COLOR <span>HUB</span> · Portafoglio contratti</div><a href="index.html">← Cruscotto</a></header>
 <main>
 <h1>Controllo scadenze contratti</h1>
 <p class="mu">Carica i file Excel: il portafoglio si aggiorna da solo. I file restano sul tuo dispositivo. Il file CLIENTI DANIELE decide quali clienti compaiono; DLL e BNP servono solo a recuperare i contratti.</p>
@@ -104,6 +104,10 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:22px 20px cal
 <footer><b>COLOR HUB S.r.l.</b> · Daniele Aldrighetti · consulente tecnico stampa e soluzioni digitali</footer>
 <script>
 const $=s=>document.querySelector(s);
+function saveFile(name,blob){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000)}
 const FILES={dan:[],dll:[],bnp:[]};
 const SYN={
 rag:['rag sociale','rag soc','denominazione sociale','cliente finale','locatario','lessee','customer name','ragione sociale','cliente','denominazione','nome cliente','intestatario','customer','azienda','nominativo','ragione'],
@@ -282,7 +286,8 @@ bind('#f-zon','zon','change');bind('#f-ctr','ctr','input');bind('#f-pri','pri','
 $('#tb').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;e.target.checked?SEL.add(c):SEL.delete(c);render()});
 $('#c-all').onclick=()=>{(STATE.vis||[]).forEach(i=>SEL.add(i));render()};
 $('#c-none').onclick=()=>{SEL.clear();render()};
-$('#c-ics').onclick=async()=>{const o=ics();if(!o)return;try{const dl=await claude.use('downloads');if(!dl){$('#msg').textContent='Il download non è disponibile in questa vista: apri la pagina da claude.ai.';return}await dl.save({filename:'VISITE_COLOR_HUB.ics',data:new Blob([o],{type:'text/calendar'})})}catch(e){if(!e||e.code!=='declined')$('#msg').textContent='Salvataggio non riuscito.'}};bind('#f-tipo','tipo','change');bind('#f-com','com','change');bind('#f-mod','mod','input');bind('#f-cmin','cmin','input');bind('#f-cmax','cmax','input');bind('#f-dal','dal','change');bind('#f-al','al','change');bind('#f-dis','dis','change');
+$('#c-ics').onclick=()=>{const o=ics();if(!o)return;saveFile('VISITE_COLOR_HUB.ics',new Blob([o],{type:'text/calendar'}))};
+bind('#f-tipo','tipo','change');bind('#f-com','com','change');bind('#f-mod','mod','input');bind('#f-cmin','cmin','input');bind('#f-cmax','cmax','input');bind('#f-dal','dal','change');bind('#f-al','al','change');bind('#f-dis','dis','change');
 $('#f-rst').onclick=()=>{Object.keys(FS).forEach(k=>FS[k]='');document.querySelectorAll('.fl input,.fl select').forEach(e=>e.value='');STATE.rng='';STATE.fs='';STATE.q='';$('#q').value='';$('#fs').value='';render()};
 $('#tb').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const m=store.get('ch_pre',{});m[k]=Math.max(0,+e.target.value||0);store.set('ch_pre',m);render()});
 async function load(id,key){const fl=[...$('#f-'+id).files];if(!fl.length)return;$('#msg').textContent='Lettura in corso…';
@@ -292,7 +297,7 @@ async function load(id,key){const fl=[...$('#f-'+id).files];if(!fl.length)return
   else $('#msg').textContent='Carica CLIENTI DANIELE e almeno un file DLL o BNP.'}
  catch(err){$('#msg').textContent='Non riesco a leggere uno dei file: controlla che sia un Excel valido.'}}
 $('#f-dan').onchange=()=>load('dan','dan');$('#f-dll').onchange=()=>load('dll','dll');$('#f-bnp').onchange=()=>load('bnp','bnp');
-async function doExp(src){
+function doExp(src){
  const L=src.slice().sort((a,b)=>(a.sca?a.sca.getTime():9e15)-(b.sca?b.sca.getTime():9e15));
  const a=L.map(c=>{const d=days(c),p=pre(c);return{'Referente commerciale':c.ref,'Zona/Provincia':c.cli?(c.cli.zon||c.cli.prov):'','Telefono':c.cli?c.cli.tel:'','Email':c.cli?c.cli.mail:'','Ragione sociale':c.rag,'Indirizzo':c.ind,'Comune':c.com,'Tipologia':c.tipo,'Società finanziaria':c.fonte,'Numero contratto':c.ctr,'Data decorrenza':fd(c.dec),'Data scadenza':fd(c.sca),'Giorni alla scadenza':d==null?'':d,'Preavviso (giorni)':p,'Disdetta entro':c.sca?fd(new Date(c.sca.getFullYear(),c.sca.getMonth(),c.sca.getDate()-p)):'','Canone':c.can,'Modello':c.mod,'Matricola':c.mat,'Note':c.note}});
  const o=L.map(c=>({'Fonte':c.fonte,'File':c.file,'Foglio':c.sheet,...Object.fromEntries(Object.entries(c.raw).map(([k,v])=>[k,v instanceof Date?fd(pd(v)):v]))}));
@@ -301,9 +306,7 @@ async function doExp(src){
  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(CLS.map(d=>({...rw(d.raw),'Contratti trovati':ALL.filter(c=>c.cid===d.id).length}))),'Clienti Daniele');
  if(UNC.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(UNC.map(c=>({'Fonte':c.fonte,'File':c.file,...rw(c.raw)}))),'Contratti non abbinati');
  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});
- try{const dl=await claude.use('downloads');if(!dl){$('#msg').textContent='Il download non è disponibile in questa vista: apri la pagina da claude.ai.';return}
-  await dl.save({filename:'PORTAFOGLIO_CONTRATTI_DANIELE.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})})}
- catch(e){if(!e||e.code!=='declined')$('#msg').textContent='Salvataggio non riuscito.'}}
+ saveFile('PORTAFOGLIO_CONTRATTI_DANIELE.xlsx',new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 $('#exp').onclick=()=>doExp(ALL);$('#exp2').onclick=()=>doExp(STATE.cur||[]);
 </script>
 </body>

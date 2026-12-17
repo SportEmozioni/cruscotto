@@ -1,11 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<script>
-/* Download standard del browser, usato quando la pagina non gira dentro claude.ai */
-if(!window.claude){window.claude={use:async function(n){if(n!=="downloads")return null;return{save:async function(o){var d=o.data,b=(d instanceof Blob)?d:new Blob([d]);var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}}}}
-</script>
-
+<script>window.claude={use:async function(n){if(n!=="downloads")return null;return{save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}}}};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estratto conto per nome</title>

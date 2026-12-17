@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head>
-<script>
-/* Download standard del browser, usato quando la pagina non gira dentro claude.ai */
-if(!window.claude){window.claude={use:async function(n){if(n!=="downloads")return null;return{save:async function(o){var d=o.data,b=(d instanceof Blob)?d:new Blob([d]);var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}}}}
-</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CUD – AD/ACTION SportEmozioni</title>
+<script>window.claude={use:async function(n){if(n!=="downloads")return null;return{save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}}}};</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CUD – AD/ACTION SportEmozioni</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -47,7 +43,7 @@ footer{background:var(--deep);color:#fff;padding:34px 20px calc(34px + env(safe-
 @media(max-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drop,.fb{transition:none}}
 </style></head><body>
-<header><div class="logo">AD/ACTION <span>SportEmozioni</span></div><a class="back" href="./" target="_blank" rel="noopener">← Cruscotto</a></header>
+<header><div class="logo">AD/ACTION <span>SportEmozioni</span></div><a class="back" href="index.html" target="_blank" rel="noopener">← Cruscotto</a></header>
 <section class="hero"><span class="em" aria-hidden="true">🧾</span><h1>CUD – Compensi ai soci</h1><p>Importa soci e uscite del conto: compensi e pagamenti alle persone pronti da inviare a chi prepara il CUD.</p>
 <svg class="scene" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L120 70L210 110L340 30L470 100L560 70L700 130L840 50L980 110L1100 60L1240 120L1340 80L1440 110V200H0Z" fill="#2a7da3" opacity=".55"/><path d="M0 150L150 95L260 140L400 80L540 150L690 100L830 160L980 95L1130 150L1280 100L1440 150V200H0Z" fill="#0e5478"/><path d="M0 185Q180 168 360 185T720 185T1080 185T1440 185V200H0Z" fill="var(--bg)"/></svg></section>
 <main>
@@ -144,7 +140,7 @@ z.file('word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes
 function mkP(e){const d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});d.setFontSize(14);d.text(e.title,14,14);d.setFontSize(9);d.text('AD/ACTION SportEmozioni – generato il '+new Date().toLocaleDateString('it-IT'),14,19);
 const m=e.R.map(r=>row(r).concat(String(r.n),fm(r.t)+' EUR'));d.autoTable({startY:23,head:[e.H],body:m,foot:e.sel.length>1?[['Totale','','','','','',String(e.N),fm(e.T)+' EUR']]:undefined,styles:{fontSize:8},headStyles:{fillColor:[11,79,122]},footStyles:{fillColor:[230,238,244],textColor:[10,52,84]},columnStyles:{6:{halign:'right'},7:{halign:'right'}}});
 if(e.D.length){d.setFontSize(11);const y=d.lastAutoTable.finalY+10;d.text('Dettaglio bonifici',14,y);d.autoTable({startY:y+3,head:[e.HD],body:e.D.map(x=>[x[0],x[1],fm(x[2])+' EUR',x[3],x[4]]),styles:{fontSize:7.5},headStyles:{fillColor:[11,79,122]},columnStyles:{2:{halign:'right'}}})}return d.output('blob')}
-async function go(k){const m=$('cpm');if(!DL){m.textContent='Download non disponibile in questa visualizzazione: apri il cruscotto da claude.ai o usa «Copia tabella».';return}const e=exp();if(!e.sel.length){m.textContent='Nessun socio selezionato.';return}m.textContent='Preparo il file…';
+async function go(k){const m=$('cpm');if(!DL){m.textContent='Download non disponibile in questa visualizzazione: apri il cruscotto dalla pagina principale o usa «Copia tabella».';return}const e=exp();if(!e.sel.length){m.textContent='Nessun socio selezionato.';return}m.textContent='Preparo il file…';
 try{const n='CUD_compensi_'+(S.yr&&S.yr!=='all'?S.yr:'tutti');let data,fn;if(k==='x'){data=mkX(e);fn=n+'.xlsx'}else if(k==='w'){data=await mkW(e);fn=n+'.docx'}else{data=mkP(e);fn=n+'.pdf'}await DL.save({filename:fn,data});m.textContent='File salvato.'}catch(x){m.textContent=x&&x.code==='declined'?'Download annullato.':'Download non riuscito'+(x&&x.code?' ('+x.code+')':'')+'.'}}
 $('ma').onclick=()=>{document.querySelectorAll('#mv input[data-i]').forEach(c=>{const v=S.movs[+c.dataset.i];if(v.m){v.inc=true;v.man=true}});draw()};$('mn').onclick=()=>{document.querySelectorAll('#mv input[data-i]').forEach(c=>{const v=S.movs[+c.dataset.i];v.inc=false;v.man=true});draw()};
 $('res').onchange=e=>{const t=e.target;if(t.dataset.x!=null){const s=S.soci.find(x=>x.id===t.dataset.x);if(s){s.ex=t.checked;draw()}}};$('xs').onclick=()=>{S.soci.filter(s=>s.sel&&(!S.q4||norm(s.nom).includes(norm(S.q4)))).forEach(s=>s.ex=true);draw()};$('xn').onclick=()=>{S.soci.filter(s=>s.sel&&(!S.q4||norm(s.nom).includes(norm(S.q4)))).forEach(s=>s.ex=false);draw()};$('q3').oninput=e=>{S.q3=e.target.value;draw()};$('q4').oninput=e=>{S.q4=e.target.value;draw()};
