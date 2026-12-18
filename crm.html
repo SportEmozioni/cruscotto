@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM – Correttore testi | AD/ACTION SportEmozioni</title>
+<style>
+  :root { --verde: #1f6b4a; --sfondo: #f4f7f5; --testo: #1d2a24; --bordo: #cfd9d3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--sfondo); color: var(--testo); }
+  header { background: var(--verde); color: #fff; padding: 18px 20px; }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  header a { color: #cfe8db; font-size: .9rem; }
+  main { max-width: 800px; margin: 0 auto; padding: 20px; }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 180px; padding: 12px; font: inherit; font-size: 1rem; border: 1px solid var(--bordo); border-radius: 8px; resize: vertical; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+  button { background: var(--verde); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font: inherit; cursor: pointer; }
+  button.secondario { background: #fff; color: var(--verde); border: 1px solid var(--verde); }
+  button:disabled { opacity: .5; cursor: default; }
+  .opzione { font-size: .95rem; display: flex; gap: 6px; align-items: center; }
+  .stato { font-size: .9rem; color: #4a5a52; min-height: 1.2em; }
+  .note { font-size: .85rem; color: #4a5a52; background: #fff; border: 1px solid var(--bordo); border-radius: 8px; padding: 10px 12px; margin-top: 16px; }
+  footer { text-align: center; font-size: .8rem; color: #6a7a72; padding: 24px 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRM – Correttore testi</h1>
+  <a href="https://sportemozioni.github.io/cruscotto/">← Torna al cruscotto</a>
+</header>
+
+<main>
+  <label for="input">Testo originale</label>
+  <textarea id="input" placeholder="Incolla o scrivi qui il testo da correggere…"></textarea>
+
+  <div class="barra">
+    <button id="correggi">Correggi</button>
+    <button class="secondario" id="pulisci">Svuota</button>
+    <label class="opzione"><input type="checkbox" id="punto" checked> Chiudi con un punto finale</label>
+  </div>
+
+  <label for="output">Testo corretto (copia e incolla nel CRM)</label>
+  <textarea id="output" readonly placeholder="Il testo corretto apparirà qui…"></textarea>
+
+  <div class="barra">
+    <button id="copia" disabled>Copia negli appunti</button>
+    <span class="stato" id="stato"></span>
+  </div>
+
+  <div class="note">
+    Correzione automatica locale: sistema spazi, maiuscole, punteggiatura e alcuni errori di battitura comuni
+    (es. "perchè" → "perché", "xche" → "perché", "piu'" → "più"). Non riscrive le frasi e non controlla la grammatica complessa:
+    rileggi sempre il risultato prima di inviarlo. Il testo non viene salvato né inviato a nessuno.
+  </div>
+</main>
+
+<footer>AD/ACTION SportEmozioni · Via per Zambana Vecchia, 3 · 38097 Terre d'Adige (TN)</footer>
+
+<script>
+  const input = document.getElementById('input');
+  const output = document.getElementById('output');
+  const btnCorreggi = document.getElementById('correggi');
+  const btnCopia = document.getElementById('copia');
+  const btnPulisci = document.getElementById('pulisci');
+  const punto = document.getElementById('punto');
+  const stato = document.getElementById('stato');
+
+  const errori = {
+    'perchè': 'perché', 'percè': 'perché', 'xche': 'perché', 'xché': 'perché', 'xke': 'perché', 'xké': 'perché',
+    "piu'": 'più', 'Piu': 'Più', 'gia\'': 'già', "cosi'": 'così', "cmq": 'comunque', "nn": 'non',
+    "pò": 'può', "po'": 'po’', "sopratutto": 'soprattutto', "qualcosa": 'qualcosa',
+    "un'pò": 'un po’', "a posto": 'a posto', "ce ne": 'ce ne', "e'": 'è', "d'accordo": 'd’accordo',
+    "ne'": 'né', "tò": 'tu'
+  };
+
+  function correggi(testo) {
+    let t = testo.replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ').trim();
+    t = t.replace(/ +([,.;:!?])/g, '$1');
+    t = t.replace(/([,;:!?])(?=[^\s\n\d"'”)\]])/g, '$1 ');
+    t = t.replace(/\.(?=[^\s\n.\d"'”)\]])/g, '. ');
+    t = t.replace(/\n{3,}/g, '\n\n');
+
+    for (const [sbagliato, giusto] of Object.entries(errori)) {
+      const re = new RegExp('(^|[^\\p{L}])' + sbagliato.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^\\p{L}])', 'giu');
+      t = t.replace(re, (m, pre) => pre + giusto);
+    }
+
+    t = t.replace(/(^|[.!?]\s+|\n\s*)(\p{Ll})/gu, (m, pre, lettera) => pre + lettera.toUpperCase());
+
+    if (punto.checked && t && !/[.!?…:]$/.test(t)) t += '.';
+    return t;
+  }
+
+  btnCorreggi.addEventListener('click', () => {
+    if (!input.value.trim()) { stato.textContent = 'Inserisci prima un testo.'; return; }
+    output.value = correggi(input.value);
+    btnCopia.disabled = false;
+    stato.textContent = 'Testo corretto. Controllalo prima di copiarlo.';
+  });
+
+  btnCopia.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch (e) {
+      output.removeAttribute('readonly');
+      output.select();
+      document.execCommand('copy');
+      output.setAttribute('readonly', '');
+    }
+    stato.textContent = 'Copiato negli appunti.';
+  });
+
+  btnPulisci.addEventListener('click', () => {
+    input.value = ''; output.value = ''; btnCopia.disabled = true; stato.textContent = '';
+    input.focus();
+  });
+</script>
+</body>
+</html>
